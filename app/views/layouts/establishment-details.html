@@ -1,0 +1,29 @@
+{#
+  Main layout for the signed-in part of the service.
+  Header: GOV.UK + service name, signed-in user and Sign out.
+  Pages can set `backLink` to show a back link, or `hidePhaseBanner`.
+#}
+{% extends "govuk-prototype-kit/layouts/govuk-branded.njk" %}
+
+{% block govukServiceNavigation %}
+  {{ govukServiceNavigation({
+    serviceName: "Update establishment details",
+    serviceUrl: "/establishment-details/",
+    navigation: [] if hideSignOut else [
+      { text: "Name Surname" },
+      { text: "Sign out", href: "/establishment-details/" }
+    ]
+  }) }}
+{% endblock %}
+
+{% block beforeContent %}
+  {% if not hidePhaseBanner %}
+    {{ govukPhaseBanner({
+      tag: { text: "Alpha" },
+      html: 'This is a new service – your <a class="govuk-link" href="#">feedback</a> will help us to improve it.'
+    }) }}
+  {% endif %}
+  {% if backLink %}
+    {{ govukBackLink({ text: "Back", href: backLink }) }}
+  {% endif %}
+{% endblock %}

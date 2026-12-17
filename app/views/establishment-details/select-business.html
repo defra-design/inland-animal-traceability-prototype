@@ -1,0 +1,23 @@
+{% extends "layouts/establishment-details.html" %}
+{% set pageName = "Which business do you want to update?" %}
+{% set backLink = "/establishment-details/" %}
+
+{% block content %}
+{% set items = [] %}
+{% for b in data.businesses %}
+  {% set items = (items.push({ value: b.id, text: b.name, hint: { text: "SBI: " + b.sbi }, checked: data.business == b.id }), items) %}
+{% endfor %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <form method="post" novalidate>
+      {{ govukRadios({
+        name: "business",
+        fieldset: { legend: { text: "Which business do you want to update?", isPageHeading: true, classes: "govuk-fieldset__legend--l" } },
+        hint: { text: "We found these businesses connected to your customer reference number (CRN) " + data.crn + ". Select one to update it." },
+        items: items
+      }) }}
+      {{ govukButton({ text: "Continue" }) }}
+    </form>
+  </div>
+</div>
+{% endblock %}

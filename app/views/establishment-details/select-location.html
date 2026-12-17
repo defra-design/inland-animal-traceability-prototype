@@ -1,0 +1,26 @@
+{% extends "layouts/establishment-details.html" %}
+{% set pageName = "Which location do you want to update?" %}
+{% set backLink = "/establishment-details/select-business" %}
+
+{% block content %}
+{% set business = data.businesses | findBy("id", data.business) %}
+{% set items = [] %}
+{% for l in data.locations %}
+  {% set updated = l.cph in data.updatedLocations %}
+  {% set hintHtml %}{{ l.address }}<br>CPH: {{ l.cph }}{% if updated %}<br><strong class="govuk-tag govuk-tag--green govuk-!-margin-top-1">Updated</strong>{% endif %}{% endset %}
+  {% set items = (items.push({ value: l.cph, text: l.name, hint: { html: hintHtml }, checked: data.location == l.cph }), items) %}
+{% endfor %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <form method="post" novalidate>
+      {{ govukRadios({
+        name: "location",
+        fieldset: { legend: { text: "Which location do you want to update?", isPageHeading: true, classes: "govuk-fieldset__legend--l" } },
+        hint: { text: "We found these locations connected to your single business identifier (SBI) " + (business.sbi if business else data.businesses[0].sbi) + ". Select one to update it." },
+        items: items
+      }) }}
+      {{ govukButton({ text: "Continue" }) }}
+    </form>
+  </div>
+</div>
+{% endblock %}

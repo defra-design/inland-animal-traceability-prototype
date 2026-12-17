@@ -1,0 +1,11 @@
+{% extends "layouts/establishment-details.html" %}
+{% set pageName = "Is livestock kept on land that neighbours this location?" %}
+{% set backLink = "/establishment-details/public-access" %}
+{% set field = "neighbouringLand" %}
+{% set question = "Is livestock kept on land that neighbours this location?" %}
+{% set helpTitle = "Help with this question" %}
+{% set helpText = "[Placeholder] Explain what neighbouring land means for this question." %}
+
+{% block content %}
+  {% include "establishment-details/includes/yes-no-question.html" %}
+{% endblock %}

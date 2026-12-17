@@ -1,0 +1,11 @@
+{% extends "layouts/establishment-details.html" %}
+{% set pageName = "Is there public access to this location?" %}
+{% set backLink = "/establishment-details/open-water" %}
+{% set field = "publicAccess" %}
+{% set question = "Is there public access to this location?" %}
+{% set helpTitle = "Help with this question" %}
+{% set helpText = "[Placeholder] Explain what counts as public access, for example footpaths, bridleways or open access land." %}
+
+{% block content %}
+  {% include "establishment-details/includes/yes-no-question.html" %}
+{% endblock %}

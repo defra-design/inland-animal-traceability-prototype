@@ -1,0 +1,25 @@
+{% extends "layouts/establishment-details.html" %}
+{% set pageName = "What size is the location area?" %}
+{% set backLink = "/establishment-details/review-location" %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <form method="post" novalidate>
+      {{ govukInput({
+        label: { text: "What size is the location area?", isPageHeading: true, classes: "govuk-label--l" },
+        hint: { text: "Area, in hectares" },
+        id: "size", name: "size", value: data.size,
+        inputmode: "decimal", spellcheck: false,
+        classes: "govuk-input--width-5",
+        suffix: { text: "hectares" }
+      }) }}
+      {{ govukButton({ text: "Continue" }) }}
+      {{ govukDetails({
+        summaryText: "Convert acres to hectares",
+        text: "To convert acres to hectares, multiply the number of acres by 0.405. For example, 100 acres is 40.5 hectares."
+      }) }}
+    </form>
+  </div>
+</div>
+{% endblock %}

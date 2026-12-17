@@ -1,0 +1,11 @@
+{% extends "layouts/establishment-details.html" %}
+{% set pageName = "Does this location have an isolation facility?" %}
+{% set backLink = "/establishment-details/milking-parlour" %}
+{% set field = "isolationFacility" %}
+{% set question = "Does this location have an isolation facility?" %}
+{% set helpTitle = "" %}
+{% set helpText = "" %}
+
+{% block content %}
+  {% include "establishment-details/includes/yes-no-question.html" %}
+{% endblock %}

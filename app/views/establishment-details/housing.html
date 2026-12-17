@@ -1,0 +1,21 @@
+{% extends "layouts/establishment-details.html" %}
+{% set pageName = "How many livestock housing facilities or shelters are at this location?" %}
+{% set backLink = "/establishment-details/fields" %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <form method="post" novalidate>
+      {{ govukInput({
+        label: { text: "How many livestock housing facilities or shelters are at this location?", isPageHeading: true, classes: "govuk-label--l" },
+        hint: { text: "Enter 0 if there are none." },
+        id: "housing", name: "housing", value: data.housing,
+        inputmode: "numeric", spellcheck: false,
+        classes: "govuk-input--width-3"
+      }) }}
+      {{ govukDetails({ summaryText: "Help with livestock housing facilities", text: "[Placeholder] Explain what counts as a livestock housing facility or shelter, for example barns, sheds and field shelters." }) }}
+      {{ govukButton({ text: "Continue" }) }}
+    </form>
+  </div>
+</div>
+{% endblock %}

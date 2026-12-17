@@ -12,3 +12,10 @@
   border: 1px solid #b1b4b6;
 }
 
+
+// Signed-in name and Sign out sit on the right of the service bar (as in Figma)
+@include govuk-media-query($from: tablet) {
+  .govuk-service-navigation__list {
+    justify-content: flex-end;
+  }
+}
