@@ -1,0 +1,13 @@
+{#
+  Footer for every prototype: a link back to the home page that lists all
+  the prototypes, then the Prototype Kit's own footer links.
+  Pass `footerHtml` to add extra content, for example a button.
+#}
+{% from "govuk/components/footer/macro.njk" import govukFooter %}
+{{ govukFooter({
+  meta: {
+    items: [{ href: "/", text: "Back to home page" }].concat(footerItems or []),
+    visuallyHiddenTitle: "Footer links",
+    html: footerHtml
+  }
+}) }}

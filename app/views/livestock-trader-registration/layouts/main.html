@@ -3,3 +3,7 @@
 {# Settings for this prototype, in place of its old app/config.json #}
 {% set serviceName = "Register as a livestock trader" %}
 {% set serviceUrl = "/livestock-trader-registration/" %}
+
+{% block govukFooter %}
+  {% include "includes/footer.html" %}
+{% endblock %}
