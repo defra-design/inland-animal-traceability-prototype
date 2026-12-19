@@ -7,7 +7,6 @@
 {% from "govuk/components/phase-banner/macro.njk" import govukPhaseBanner %}
 {% from "govuk/components/service-navigation/macro.njk" import govukServiceNavigation as serviceNavigation %}
 {% from "govuk/components/button/macro.njk" import govukButton %}
-{% from "govuk/components/footer/macro.njk" import govukFooter as footerComponent %}
 
 {% block govukServiceNavigation %}
   {% if showUserNavigation %}
@@ -33,13 +32,8 @@
       {{ govukButton({ text: "Clear form", classes: "govuk-button--secondary govuk-!-margin-bottom-3" }) }}
     </form>
   {% endset %}
-  {{ footerComponent({
-    meta: {
-      items: footerItems,
-      visuallyHiddenTitle: "Footer links",
-      html: clearFormHtml
-    }
-  }) }}
+  {% set footerHtml = clearFormHtml %}
+  {% include "includes/footer.html" %}
 {% endblock %}
 
 {% block beforeContent %}
