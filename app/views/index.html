@@ -23,37 +23,40 @@
     <h2 class="govuk-heading-l">Prototypes</h2>
 
     <ul class="govuk-list govuk-list--spaced">
-      <li>
-        <h3 class="govuk-heading-m govuk-!-margin-bottom-1">
-          <a class="govuk-link" href="/bovine-cph-establishment-updates/">Update bovine CPH and establishment details</a>
+      {% for prototype in prototypes %}
+      {% set status = prototypeStatuses[prototype.status] %}
+      <li class="govuk-!-margin-bottom-6">
+        <h3 class="govuk-heading-m govuk-!-margin-bottom-2">
+          <a class="govuk-link" href="{{ prototype.url }}">{{ prototype.name }}</a>
         </h3>
-        <p class="govuk-body govuk-!-margin-bottom-0">Cattle keepers updating their County Parish Holding (CPH) and establishment details.</p>
+        <p class="govuk-body govuk-!-margin-bottom-2">{{ prototype.description }}</p>
+        <p class="govuk-body-s govuk-!-margin-bottom-0">
+          {{ govukTag({ text: status.text, classes: status.classes }) }}
+          {% if prototype.lastUpdated %}
+            <span class="govuk-!-margin-left-2">Last updated {{ prototype.lastUpdated | govukDate }}</span>
+          {% endif %}
+        </p>
       </li>
-      <li>
-        <h3 class="govuk-heading-m govuk-!-margin-bottom-1">
-          <a class="govuk-link" href="/porcine-supply-chains-registration/">Register a porcine supply chain</a>
-        </h3>
-        <p class="govuk-body govuk-!-margin-bottom-0">Registration form for pig supply chains.</p>
-      </li>
-      <li>
-        <h3 class="govuk-heading-m govuk-!-margin-bottom-1">
-          <a class="govuk-link" href="/livestock-trader-registration/">Register as a livestock trader</a>
-        </h3>
-        <p class="govuk-body govuk-!-margin-bottom-0">Registration for livestock traders.</p>
-      </li>
-      <li>
-        <h3 class="govuk-heading-m govuk-!-margin-bottom-1">
-          <a class="govuk-link" href="/establishment-details/">Update establishment details</a>
-        </h3>
-        <p class="govuk-body govuk-!-margin-bottom-0">Register an establishment for keeping livestock, or update the details of an establishment that already has a County Parish Holding (CPH) number.</p>
-      </li>
+      {% endfor %}
     </ul>
+
+    <h2 class="govuk-heading-l">Recent changes</h2>
+
+    {% include "includes/change-table.html" %}
+
+    <p class="govuk-body"><a class="govuk-link" href="/change-log">View all changes</a></p>
 
     <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
 
     <h2 class="govuk-heading-m">Prototype tools</h2>
     <ul class="govuk-list">
       <li><a class="govuk-link" href="/manage-prototype/clear-data">Clear session data</a></li>
+      {% if designHistoryUrl %}
+      <li><a class="govuk-link" href="{{ designHistoryUrl }}">Design history</a></li>
+      {% else %}
+      <li>Design history: not set up yet. Add its link in <code>app/data/prototypes.js</code>.</li>
+      {% endif %}
+      <li><a class="govuk-link" href="/change-log">Change log</a></li>
       <li><a class="govuk-link" href="https://github.com/defra-design/inland-animal-traceability-prototype">View the code on GitHub</a></li>
     </ul>
 

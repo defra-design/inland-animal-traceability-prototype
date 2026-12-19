@@ -8,6 +8,28 @@ const router = govukPrototypeKit.requests.setupRouter()
 
 // Add your routes here
 
+// Prototype list, statuses and change log, for the home page, the change
+// log page and each prototype's start page.
+// Edit app/data/prototypes.js and app/data/changes.js to update them.
+const { statuses, prototypes, designHistoryUrl } = require('./data/prototypes')
+const changes = require('./data/changes')
+  .slice()
+  .sort((a, b) => b.date.localeCompare(a.date))
+
+const prototypeNames = Object.fromEntries(prototypes.map(p => [p.id, p.name]))
+
+router.use(function (req, res, next) {
+  res.locals.prototypeStatuses = statuses
+  res.locals.prototypes = prototypes.map(p => {
+    const own = changes.filter(c => c.prototype === p.id)
+    return { ...p, changes: own, lastUpdated: own.length ? own[0].date : null }
+  })
+  res.locals.prototypeChanges = changes.map(c => ({ ...c, prototypeName: prototypeNames[c.prototype] || 'All prototypes' }))
+  res.locals.recentPrototypeChanges = res.locals.prototypeChanges.slice(0, 5)
+  res.locals.designHistoryUrl = designHistoryUrl
+  next()
+})
+
 // Each prototype has its own routes file and runs under its own URL prefix.
 // See app/lib/mount-prototype.js
 require('./routes/bovine-cph-establishment-updates')

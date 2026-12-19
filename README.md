@@ -12,3 +12,8 @@ Each prototype started as its own repository. Inside its folder you can keep wri
 To add another prototype: copy its `app/views` into `app/views/<name>/`, its `app/routes.js` into `app/routes/<name>.js` (swap `setupRouter()` for `mountPrototype('/<name>')`), require it from `app/routes.js`, point its templates at `<name>/layouts/main.html`, and add a link on `app/views/index.html`.
 
 Run it locally with `npm run dev`.
+
+## Change log and prototype status
+
+- `app/data/prototypes.js` lists the prototypes on the home page, with a status for each (In development, Ready for research, In research, Paused, Archived) and an optional design history link.
+- `app/data/changes.js` is the change log. Add an entry at the top whenever you change a prototype: the date, which prototype, what changed and why. It shows on the home page, at `/change-log` and at the bottom of each prototype's start page. "Last updated" on the home page comes from the latest entry for each prototype.
