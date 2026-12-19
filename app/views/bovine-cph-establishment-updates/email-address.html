@@ -1,0 +1,32 @@
+{% extends "bovine-cph-establishment-updates/layouts/main.html" %}
+{% from "govuk/components/button/macro.njk" import govukButton %}
+{% set pageName="What's your email address?" %}
+{% set serviceName="Apply for a county parish holding (CPH) number" %}
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    {% if error %}
+    <div class="govuk-error-summary" aria-labelledby="error-summary-title" role="alert" tabindex="-1">
+      <h2 class="govuk-error-summary__title" id="error-summary-title">There is a problem</h2>
+      <div class="govuk-error-summary__body">
+        <ul class="govuk-list govuk-error-summary__list">
+          <li><a href="#email-address">{{ error }}</a></li>
+        </ul>
+      </div>
+    </div>
+    {% endif %}
+
+    <a href="/phone-numbers" class="govuk-back-link">Back</a>
+    <form method="post" action="/email-address">
+      <div class="govuk-form-group{% if error %} govuk-form-group--error{% endif %}">
+        <label class="govuk-label govuk-label--xl" for="email-address">What's your email address?</label>
+        <div class="govuk-hint">The Rural Payments Agency (RPA) will email your CPH number to you</div>
+        {% if error %}<p class="govuk-error-message"><span class="govuk-visually-hidden">Error:</span> {{ error }}</p>{% endif %}
+        <input class="govuk-input govuk-!-width-full" id="email-address" name="email-address" type="email" autocomplete="email" value="{{ emailAddress }}">
+      </div>
+      <button class="govuk-button" data-module="govuk-button" type="submit">Continue</button>
+      {{ govukButton({ text: "Save and exit", href: "/", classes: "govuk-button--secondary" }) }}
+    </form>
+  </div>
+</div>
+{% endblock %}

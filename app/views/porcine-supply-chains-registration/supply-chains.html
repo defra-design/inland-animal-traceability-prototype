@@ -1,0 +1,46 @@
+{% extends "porcine-supply-chains-registration/layouts/main.html" %}
+{% from "govuk/components/button/macro.njk" import govukButton %}
+{% from "govuk/components/tag/macro.njk" import govukTag %}
+
+{% set pageName="Your pig supply chains" %}
+{% set headerServiceName="Pig supply chains" %}
+{% set showUserNavigation = true %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-full">
+    <h1 class="govuk-heading-l">Your pig supply chains</h1>
+    <p class="govuk-body">View and manage the pig supply chains you've applied for.</p>
+
+    {% if applications.length %}
+      <table class="govuk-table">
+        <caption class="govuk-table__caption govuk-visually-hidden">Your pig supply chain applications</caption>
+        <thead class="govuk-table__head">
+          <tr class="govuk-table__row">
+            <th class="govuk-table__header" scope="col">Reference</th>
+            <th class="govuk-table__header" scope="col">Date of application</th>
+            <th class="govuk-table__header" scope="col">Holdings</th>
+            <th class="govuk-table__header" scope="col">Status</th>
+          </tr>
+        </thead>
+        <tbody class="govuk-table__body">
+          {% for application in applications %}
+            <tr class="govuk-table__row">
+              <th class="govuk-table__header" scope="row"><a class="govuk-link" href="/supply-chains/{{ application.reference }}">{{ application.reference }}</a></th>
+              <td class="govuk-table__cell">{{ application.dateLabel }}</td>
+              <td class="govuk-table__cell">{{ application.holdings.length }}</td>
+              <td class="govuk-table__cell">{{ govukTag({ text: "Pending approval", classes: "govuk-tag--grey" }) }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p class="govuk-body">You have not applied for any pig supply chains yet.</p>
+    {% endif %}
+
+    <form method="post" action="/supply-chains/new">
+      {{ govukButton({ text: "Add a new supply chain" }) }}
+    </form>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,63 @@
+{% extends "porcine-supply-chains-registration/layouts/main.html" %}
+{% from "govuk/components/back-link/macro.njk" import govukBackLink %}
+{% from "govuk/components/button/macro.njk" import govukButton %}
+{% from "govuk/components/checkboxes/macro.njk" import govukCheckboxes %}
+{% from "govuk/components/error-summary/macro.njk" import govukErrorSummary %}
+
+{% set pageName="What does this holding do as part of the supply chain?" %}
+{% set showUserNavigation = true %}
+
+{% block beforeContent %}
+  {{ super() }}
+  {{ govukBackLink({ text: "Back", href: backUrl }) }}
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    {% if error %}
+      {{ govukErrorSummary({
+        titleText: "There is a problem",
+        errorList: [{ text: error, href: "#holdingUses" }]
+      }) }}
+    {% endif %}
+    <span class="govuk-caption-m">Add a holding to this supply chain</span>
+    <h1 class="govuk-heading-xl">What does this holding do as part of the supply chain?</h1>
+    <p class="govuk-body-s">Select all that apply</p>
+
+    <form method="post" action="/holding-use">
+      {{ govukCheckboxes({
+        name: "holdingUses",
+        values: selectedUses,
+        errorMessage: { text: error } if error,
+        fieldset: {
+          legend: {
+            text: "What does this holding do as part of the supply chain?",
+            classes: "govuk-visually-hidden"
+          }
+        },
+        items: [
+          {
+            value: "breeding",
+            text: "Breeding",
+            hint: { text: "For example, sow units, farrowing units, mating units, multiplier units, boar studs and Artificial Insemination centres." }
+          },
+          {
+            value: "rearing",
+            text: "Rearing",
+            hint: { text: "For example, nursery units, flat decks, weaner units and grower units." }
+          },
+          {
+            value: "finishing",
+            text: "Finishing",
+            hint: { text: "For example, finishing units, grower-finisher units and contract or bed-and-breakfast finishing units." }
+          }
+        ]
+      }) }}
+
+      {{ govukButton({ text: "Continue" }) }}
+      {{ govukButton({ text: "Save and exit", href: "/", classes: "govuk-button--secondary" }) }}
+    </form>
+  </div>
+</div>
+{% endblock %}

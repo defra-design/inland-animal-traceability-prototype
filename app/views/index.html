@@ -1,19 +1,55 @@
 {% extends "layouts/main.html" %}
 
-{% set pageName="Home" %}
+{% set pageName = "Home" %}
 
 {% block content %}
 
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-two-thirds">
 
-    {% include "govuk-prototype-kit/includes/homepage-top.njk" %}
+    <span class="govuk-caption-l">Defra prototypes</span>
+    <h1 class="govuk-heading-xl">{{ serviceName }}</h1>
 
-    <h1 class="govuk-heading-xl">
-      {{ serviceName }}
-    </h1>
+    <p class="govuk-body-l">Prototypes for inland animal traceability. These are for user research and design only. They are not real services.</p>
 
-    {% include "govuk-prototype-kit/includes/homepage-bottom.njk" %}
+    <div class="govuk-warning-text">
+      <span class="govuk-warning-text__icon" aria-hidden="true">!</span>
+      <strong class="govuk-warning-text__text">
+        <span class="govuk-visually-hidden">Warning</span>
+        Do not enter real personal or business information.
+      </strong>
+    </div>
+
+    <h2 class="govuk-heading-l">Prototypes</h2>
+
+    <ul class="govuk-list govuk-list--spaced">
+      <li>
+        <h3 class="govuk-heading-m govuk-!-margin-bottom-1">
+          <a class="govuk-link" href="/bovine-cph-establishment-updates/">Update bovine CPH and establishment details</a>
+        </h3>
+        <p class="govuk-body govuk-!-margin-bottom-0">Cattle keepers updating their County Parish Holding (CPH) and establishment details.</p>
+      </li>
+      <li>
+        <h3 class="govuk-heading-m govuk-!-margin-bottom-1">
+          <a class="govuk-link" href="/porcine-supply-chains-registration/">Register a porcine supply chain</a>
+        </h3>
+        <p class="govuk-body govuk-!-margin-bottom-0">Registration form for pig supply chains.</p>
+      </li>
+      <li>
+        <h3 class="govuk-heading-m govuk-!-margin-bottom-1">
+          <a class="govuk-link" href="/livestock-trader-registration/">Register as a livestock trader</a>
+        </h3>
+        <p class="govuk-body govuk-!-margin-bottom-0">Registration for livestock traders.</p>
+      </li>
+    </ul>
+
+    <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
+
+    <h2 class="govuk-heading-m">Prototype tools</h2>
+    <ul class="govuk-list">
+      <li><a class="govuk-link" href="/manage-prototype/clear-data">Clear session data</a></li>
+    </ul>
+
   </div>
 </div>
 

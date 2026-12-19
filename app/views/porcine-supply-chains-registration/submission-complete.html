@@ -1,0 +1,37 @@
+{% extends "porcine-supply-chains-registration/layouts/main.html" %}
+{% from "govuk/components/back-link/macro.njk" import govukBackLink %}
+{% from "govuk/components/button/macro.njk" import govukButton %}
+{% from "govuk/components/panel/macro.njk" import govukPanel %}
+
+{% set pageName="Submission complete" %}
+{% set showUserNavigation = true %}
+
+{% block beforeContent %}
+  {{ super() }}
+  {{ govukBackLink({ text: "Back", href: "/check-answers" }) }}
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    {% set referenceHtml %}
+      Your reference is <strong>{{ submission.reference }}</strong>
+    {% endset %}
+    {{ govukPanel({
+      titleText: "Submission complete",
+      html: referenceHtml
+    }) }}
+
+    <p class="govuk-body">We have sent a confirmation email to {{ submission.emailAddress }}.</p>
+
+    <h2 class="govuk-heading-m">What happens next</h2>
+    <p class="govuk-body">The Animal and Plant Health Agency (APHA) will review your registration. We'll contact you when a decision has been made or if we need more information.</p>
+    <p class="govuk-body">The operators of the holdings you've included will be told that their holding has been registered as part of this supply chain.</p>
+
+    <h2 class="govuk-heading-m">If the supply chain changes</h2>
+    <p class="govuk-body">You can add or remove holdings if the supply chain changes.</p>
+
+    {{ govukButton({ text: "View supply chain", href: "/supply-chains" }) }}
+  </div>
+</div>
+{% endblock %}

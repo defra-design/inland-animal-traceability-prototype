@@ -1,0 +1,20 @@
+{% extends "livestock-trader-registration/layouts/main.html" %}
+{% set pageName="Are you registering as an individual or a business?" %}
+{% set serviceName="Register as a livestock trader" %}
+{% block content %}
+<div class="govuk-grid-row"><div class="govuk-grid-column-two-thirds">
+  <a href="/livestock-trader/address" class="govuk-back-link">Back</a>
+  <form method="post" action="/livestock-trader/type">
+    <div class="govuk-form-group">
+      <fieldset class="govuk-fieldset" aria-describedby="registration-type-hint">
+        <legend class="govuk-fieldset__legend govuk-fieldset__legend--xl"><h1 class="govuk-fieldset__heading">Are you registering as an individual or a business?</h1></legend>
+        <div class="govuk-radios" data-module="govuk-radios">
+          <div class="govuk-radios__item"><input class="govuk-radios__input" id="individual" name="registration-type" type="radio" value="individual" {% if registration.type == 'individual' %}checked{% endif %}><label class="govuk-label govuk-radios__label" for="individual">An individual</label></div>
+          <div class="govuk-radios__item"><input class="govuk-radios__input" id="business" name="registration-type" type="radio" value="business" {% if registration.type == 'business' %}checked{% endif %}><label class="govuk-label govuk-radios__label" for="business">A business</label></div>
+        </div>
+      </fieldset>
+    </div>
+    <button class="govuk-button" data-module="govuk-button" type="submit">Continue</button>
+  </form>
+</div></div>
+{% endblock %}

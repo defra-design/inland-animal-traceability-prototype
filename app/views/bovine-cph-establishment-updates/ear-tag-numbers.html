@@ -1,0 +1,52 @@
+{% extends "bovine-cph-establishment-updates/layouts/main.html" %}
+{% from "govuk/components/button/macro.njk" import govukButton %}
+{% set pageName="How do you want to provide the ear tag numbers for cattle on your holding?" %}
+{% set serviceName="Apply for a county parish holding (CPH) number" %}
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    {% if error %}
+    <div class="govuk-error-summary" aria-labelledby="error-summary-title" role="alert" tabindex="-1">
+      <h2 class="govuk-error-summary__title" id="error-summary-title">There is a problem</h2>
+      <div class="govuk-error-summary__body">
+        <ul class="govuk-list govuk-error-summary__list">
+          <li><a href="#ear-tag-method-manual">{{ error }}</a></li>
+        </ul>
+      </div>
+    </div>
+    {% endif %}
+
+    <a href="/cattle-already-on-site" class="govuk-back-link">Back</a>
+    <form method="post" action="/ear-tag-numbers">
+      <div class="govuk-form-group{% if error %} govuk-form-group--error{% endif %}">
+        <fieldset class="govuk-fieldset"{% if error %} aria-describedby="ear-tag-method-error"{% endif %}>
+          <legend class="govuk-fieldset__legend govuk-fieldset__legend--xl">
+            <span class="govuk-caption-xl">Cattle</span>
+            <h1 class="govuk-fieldset__heading">How do you want to provide the ear tag numbers for cattle on your holding?</h1>
+          </legend>
+          {% if error %}<p class="govuk-error-message" id="ear-tag-method-error"><span class="govuk-visually-hidden">Error:</span> {{ error }}</p>{% endif %}
+          <div class="govuk-radios" data-module="govuk-radios">
+            <div class="govuk-radios__item">
+              <input class="govuk-radios__input" id="ear-tag-method-manual" name="cattle-ear-tag-method" type="radio" value="manual"{% if answer == 'manual' %} checked{% endif %} aria-describedby="ear-tag-method-manual-hint">
+              <label class="govuk-label govuk-radios__label" for="ear-tag-method-manual">I'll manually enter the cattle ear tag numbers</label>
+              <div class="govuk-hint govuk-radios__hint" id="ear-tag-method-manual-hint">Recommended for up to 20 ear tags</div>
+            </div>
+            <div class="govuk-radios__item">
+              <input class="govuk-radios__input" id="ear-tag-method-bulk-upload" name="cattle-ear-tag-method" type="radio" value="bulk-upload"{% if answer == 'bulk-upload' %} checked{% endif %} aria-describedby="ear-tag-method-bulk-upload-hint">
+              <label class="govuk-label govuk-radios__label" for="ear-tag-method-bulk-upload">I'll upload the cattle ear tag numbers in bulk</label>
+              <div class="govuk-hint govuk-radios__hint" id="ear-tag-method-bulk-upload-hint">Recommended for more than 20 ear tags</div>
+            </div>
+            <div class="govuk-radios__item">
+              <input class="govuk-radios__input" id="ear-tag-method-email-later" name="cattle-ear-tag-method" type="radio" value="email-later"{% if answer == 'email-later' %} checked{% endif %} aria-describedby="ear-tag-method-email-later-hint">
+              <label class="govuk-label govuk-radios__label" for="ear-tag-method-email-later">I'll email the cattle ear tag numbers to the British Cattle Movement Service (BCMS) at a later date</label>
+              <div class="govuk-hint govuk-radios__hint" id="ear-tag-method-email-later-hint">We'll tell you how to send them after you submit your application</div>
+            </div>
+          </div>
+        </fieldset>
+      </div>
+      <button class="govuk-button" data-module="govuk-button" type="submit">Continue</button>
+      {{ govukButton({ text: "Save and exit", href: "/", classes: "govuk-button--secondary" }) }}
+    </form>
+  </div>
+</div>
+{% endblock %}

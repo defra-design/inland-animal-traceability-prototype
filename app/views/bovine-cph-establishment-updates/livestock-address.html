@@ -1,0 +1,39 @@
+{% extends "bovine-cph-establishment-updates/layouts/main.html" %}
+{% from "govuk/components/button/macro.njk" import govukButton %}
+{% set pageName="What's the address where you'll keep livestock?" %}
+{% set serviceName="Apply for a county parish holding (CPH) number" %}
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    {% if error %}
+    <div class="govuk-error-summary" aria-labelledby="error-summary-title" role="alert" tabindex="-1">
+      <h2 class="govuk-error-summary__title" id="error-summary-title">There is a problem</h2>
+      <div class="govuk-error-summary__body">
+        <ul class="govuk-list govuk-error-summary__list">
+          <li><a href="#postcode">{{ error }}</a></li>
+        </ul>
+      </div>
+    </div>
+    {% endif %}
+    <a href="/livestock-at-home" class="govuk-back-link">Back</a>
+    <h1 class="govuk-heading-xl">What's the address where you'll keep livestock?</h1>
+    <form method="post" action="/livestock-address">
+      <div class="govuk-form-group{% if error %} govuk-form-group--error{% endif %}">
+        <label class="govuk-label" for="postcode">Postcode</label>
+        <div class="govuk-hint">For example, AA3 1AB</div>
+        {% if error %}<p class="govuk-error-message"><span class="govuk-visually-hidden">Error:</span> {{ error }}</p>{% endif %}
+        <input class="govuk-input govuk-!-width-two-thirds" id="postcode" name="postcode" type="text" autocomplete="postal-code" value="{{ livestockAddress.postcode }}">
+      </div>
+      <div class="govuk-form-group">
+        <label class="govuk-label" for="building-name">Building name or number (optional)</label>
+        <div class="govuk-hint">For example, 15 or Prospect Cottage</div>
+        <input class="govuk-input govuk-!-width-two-thirds" id="building-name" name="building-name" type="text" autocomplete="address-line1" value="{{ livestockAddress.buildingName }}">
+      </div>
+      <div class="govuk-button-group">
+        <button class="govuk-button govuk-button--secondary" data-module="govuk-button" type="submit">Find an address</button>
+        <a class="govuk-link" href="/livestock-address/manual">enter address manually</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

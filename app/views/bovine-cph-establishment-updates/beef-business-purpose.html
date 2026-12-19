@@ -1,0 +1,67 @@
+{% extends "bovine-cph-establishment-updates/layouts/main.html" %}
+{% from "govuk/components/button/macro.njk" import govukButton %}
+{% set pageName="What is the primary business purpose for keeping cattle for beef?" %}
+{% set serviceName="Apply for a county parish holding (CPH) number" %}
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    {% if error %}
+    <div class="govuk-error-summary" aria-labelledby="error-summary-title" role="alert" tabindex="-1">
+      <h2 class="govuk-error-summary__title" id="error-summary-title">There is a problem</h2>
+      <div class="govuk-error-summary__body">
+        <ul class="govuk-list govuk-error-summary__list">
+          <li><a href="#beef-business-purpose-bull-hirer">{{ error }}</a></li>
+        </ul>
+      </div>
+    </div>
+    {% endif %}
+
+    <a href="/cattle-use" class="govuk-back-link">Back</a>
+    <form method="post" action="/beef-business-purpose">
+      <div class="govuk-form-group{% if error %} govuk-form-group--error{% endif %}">
+        <fieldset class="govuk-fieldset"{% if error %} aria-describedby="beef-business-purpose-error"{% endif %}>
+          <legend class="govuk-fieldset__legend govuk-fieldset__legend--xl">
+            <span class="govuk-caption-xl">Cattle</span>
+            <h1 class="govuk-fieldset__heading">What is the primary business purpose for keeping cattle for beef?</h1>
+          </legend>
+          {% if error %}<p class="govuk-error-message" id="beef-business-purpose-error"><span class="govuk-visually-hidden">Error:</span> {{ error }}</p>{% endif %}
+          <div class="govuk-radios" data-module="govuk-radios">
+            <div class="govuk-radios__item">
+              <input class="govuk-radios__input" id="beef-business-purpose-bull-hirer" name="beef-business-purpose" type="radio" value="Bull hirer"{% if answer == 'Bull hirer' %} checked{% endif %} aria-describedby="bull-hirer-hint">
+              <label class="govuk-label govuk-radios__label" for="beef-business-purpose-bull-hirer">Bull hirer</label>
+              <div class="govuk-hint govuk-radios__hint" id="bull-hirer-hint">Mature breeding bulls kept to hire out to other cattle farms for a limited period to service their cows</div>
+            </div>
+            <div class="govuk-radios__item">
+              <input class="govuk-radios__input" id="beef-business-purpose-dealer" name="beef-business-purpose" type="radio" value="Dealer"{% if answer == 'Dealer' %} checked{% endif %} aria-describedby="dealer-hint">
+              <label class="govuk-label govuk-radios__label" for="beef-business-purpose-dealer">Dealer</label>
+              <div class="govuk-hint govuk-radios__hint" id="dealer-hint">Unit with a high turnover of stock mainly consisting of cattle purchased with the intention of resale within 1 month of purchase</div>
+            </div>
+            <div class="govuk-radios__item">
+              <input class="govuk-radios__input" id="beef-business-purpose-finishing" name="beef-business-purpose" type="radio" value="Finishing"{% if answer == 'Finishing' %} checked{% endif %} aria-describedby="finishing-hint">
+              <label class="govuk-label govuk-radios__label" for="beef-business-purpose-finishing">Finishing</label>
+              <div class="govuk-hint govuk-radios__hint" id="finishing-hint">Cattle unit where majority of cattle are being fattened or finished on the premises for slaughter, either directly to an abattoir or through a gathering such as a market or collection centre</div>
+            </div>
+            <div class="govuk-radios__item">
+              <input class="govuk-radios__input" id="beef-business-purpose-heifer-rearer" name="beef-business-purpose" type="radio" value="Heifer rearer"{% if answer == 'Heifer rearer' %} checked{% endif %} aria-describedby="heifer-rearer-hint">
+              <label class="govuk-label govuk-radios__label" for="beef-business-purpose-heifer-rearer">Heifer rearer</label>
+              <div class="govuk-hint govuk-radios__hint" id="heifer-rearer-hint">Female cattle reared from youngstock to breeding age. They are either purchased for resale as replacement breeding heifers (even if some may go for beef stores) or have been reared under contract with 1 or multiple farms</div>
+            </div>
+            <div class="govuk-radios__item">
+              <input class="govuk-radios__input" id="beef-business-purpose-suckler" name="beef-business-purpose" type="radio" value="Suckler"{% if answer == 'Suckler' %} checked{% endif %} aria-describedby="suckler-hint">
+              <label class="govuk-label govuk-radios__label" for="beef-business-purpose-suckler">Suckler</label>
+              <div class="govuk-hint govuk-radios__hint" id="suckler-hint">A breeding herd of cows producing own calves for rearing</div>
+            </div>
+            <div class="govuk-radios__item">
+              <input class="govuk-radios__input" id="beef-business-purpose-stores" name="beef-business-purpose" type="radio" value="Stores"{% if answer == 'Stores' %} checked{% endif %} aria-describedby="stores-hint">
+              <label class="govuk-label govuk-radios__label" for="beef-business-purpose-stores">Stores</label>
+              <div class="govuk-hint govuk-radios__hint" id="stores-hint">Animals brought on rather than home bred, reared and then sold for finishing</div>
+            </div>
+          </div>
+        </fieldset>
+      </div>
+      <button class="govuk-button" data-module="govuk-button" type="submit">Continue</button>
+      {{ govukButton({ text: "Save and exit", href: "/", classes: "govuk-button--secondary" }) }}
+    </form>
+  </div>
+</div>
+{% endblock %}

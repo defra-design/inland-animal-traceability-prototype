@@ -1,0 +1,87 @@
+{% extends "bovine-cph-establishment-updates/layouts/main.html" %}
+{% from "govuk/components/button/macro.njk" import govukButton %}
+{% set pageName="What is the primary business purpose for keeping cattle for dairy?" %}
+{% set serviceName="Apply for a county parish holding (CPH) number" %}
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    {% if error %}
+    <div class="govuk-error-summary" aria-labelledby="error-summary-title" role="alert" tabindex="-1">
+      <h2 class="govuk-error-summary__title" id="error-summary-title">There is a problem</h2>
+      <div class="govuk-error-summary__body">
+        <ul class="govuk-list govuk-error-summary__list">
+          <li><a href="#dairy-business-purpose-bull-hirer">{{ error }}</a></li>
+        </ul>
+      </div>
+    </div>
+    {% endif %}
+
+    <a href="/cattle-use" class="govuk-back-link">Back</a>
+    <form method="post" action="/dairy-business-purpose">
+      <div class="govuk-form-group{% if error %} govuk-form-group--error{% endif %}">
+        <fieldset class="govuk-fieldset"{% if error %} aria-describedby="dairy-business-purpose-error"{% endif %}>
+          <legend class="govuk-fieldset__legend govuk-fieldset__legend--xl">
+            <span class="govuk-caption-xl">Cattle</span>
+            <h1 class="govuk-fieldset__heading">What is the primary business purpose for keeping cattle for dairy?</h1>
+          </legend>
+          {% if error %}<p class="govuk-error-message" id="dairy-business-purpose-error"><span class="govuk-visually-hidden">Error:</span> {{ error }}</p>{% endif %}
+          <div class="govuk-radios" data-module="govuk-radios">
+            <div class="govuk-radios__item">
+              <input class="govuk-radios__input" id="dairy-business-purpose-bull-hirer" name="dairy-business-purpose" type="radio" value="Bull hirer"{% if answer == 'Bull hirer' %} checked{% endif %} aria-describedby="dairy-bull-hirer-hint">
+              <label class="govuk-label govuk-radios__label" for="dairy-business-purpose-bull-hirer">Bull hirer</label>
+              <div class="govuk-hint govuk-radios__hint" id="dairy-bull-hirer-hint">Mature breeding bulls kept to hire out to other cattle farms for a limited period to service their cows</div>
+            </div>
+            <div class="govuk-radios__item">
+              <input class="govuk-radios__input" id="dairy-business-purpose-dealer" name="dairy-business-purpose" type="radio" value="Dealer"{% if answer == 'Dealer' %} checked{% endif %} aria-describedby="dairy-dealer-hint">
+              <label class="govuk-label govuk-radios__label" for="dairy-business-purpose-dealer">Dealer</label>
+              <div class="govuk-hint govuk-radios__hint" id="dairy-dealer-hint">Unit with a high turnover of stock mainly consisting of cattle purchased with the intention of resale within one month of purchase</div>
+            </div>
+            <div class="govuk-radios__item">
+              <input class="govuk-radios__input" id="dairy-business-purpose-domestic" name="dairy-business-purpose" type="radio" value="Domestic"{% if answer == 'Domestic' %} checked{% endif %} aria-describedby="dairy-domestic-hint">
+              <label class="govuk-label govuk-radios__label" for="dairy-business-purpose-domestic">Domestic</label>
+              <div class="govuk-hint govuk-radios__hint" id="dairy-domestic-hint">Non-commercial cattle kept for interest as a hobby, pet or house-cow, for example, a cow kept to produce milk for your own consumption</div>
+            </div>
+            <div class="govuk-radios__item">
+              <input class="govuk-radios__input" id="dairy-business-purpose-flying-herd" name="dairy-business-purpose" type="radio" value="Flying herd"{% if answer == 'Flying herd' %} checked{% endif %} aria-describedby="dairy-flying-herd-hint">
+              <label class="govuk-label govuk-radios__label" for="dairy-business-purpose-flying-herd">Flying herd</label>
+              <div class="govuk-hint govuk-radios__hint" id="dairy-flying-herd-hint">Non-breeding cattle herd with majority purchased as milking cows and sold after lactation</div>
+            </div>
+            <div class="govuk-radios__item">
+              <input class="govuk-radios__input" id="dairy-business-purpose-heifer-rearer" name="dairy-business-purpose" type="radio" value="Heifer rearer"{% if answer == 'Heifer rearer' %} checked{% endif %} aria-describedby="dairy-heifer-rearer-hint">
+              <label class="govuk-label govuk-radios__label" for="dairy-business-purpose-heifer-rearer">Heifer rearer</label>
+              <div class="govuk-hint govuk-radios__hint" id="dairy-heifer-rearer-hint">Female cattle reared from youngstock to breeding age. They are either purchased for resale as replacement dairy heifers (even if some may go for beef stores) or have been reared under contract with 1 or multiple farms</div>
+            </div>
+            <div class="govuk-radios__item">
+              <input class="govuk-radios__input" id="dairy-business-purpose-producer" name="dairy-business-purpose" type="radio" value="Producer"{% if answer == 'Producer' %} checked{% endif %} aria-describedby="dairy-producer-hint">
+              <label class="govuk-label govuk-radios__label" for="dairy-business-purpose-producer">Producer</label>
+              <div class="govuk-hint govuk-radios__hint" id="dairy-producer-hint">Breeding cows, milk collected and taken for pasteurisation</div>
+            </div>
+            <div class="govuk-radios__item">
+              <input class="govuk-radios__input" id="dairy-business-purpose-producer-caterer" name="dairy-business-purpose" type="radio" value="Producer and caterer"{% if answer == 'Producer and caterer' %} checked{% endif %} aria-describedby="dairy-producer-caterer-hint">
+              <label class="govuk-label govuk-radios__label" for="dairy-business-purpose-producer-caterer">Producer and caterer</label>
+              <div class="govuk-hint govuk-radios__hint" id="dairy-producer-caterer-hint">Unit producing milk that is provided raw or unpasteurised in a catering business including a B&amp;B</div>
+            </div>
+            <div class="govuk-radios__item">
+              <input class="govuk-radios__input" id="dairy-business-purpose-producer-processor" name="dairy-business-purpose" type="radio" value="Producer and processor"{% if answer == 'Producer and processor' %} checked{% endif %} aria-describedby="dairy-producer-processor-hint">
+              <label class="govuk-label govuk-radios__label" for="dairy-business-purpose-producer-processor">Producer and processor</label>
+              <div class="govuk-hint govuk-radios__hint" id="dairy-producer-processor-hint">Unit producing unpasteurised dairy products or selling milk for the production of unpasteurised dairy products, for example, cheese and yogurt</div>
+            </div>
+            <div class="govuk-radios__item">
+              <input class="govuk-radios__input" id="dairy-business-purpose-producer-retailer" name="dairy-business-purpose" type="radio" value="Producer and retailer"{% if answer == 'Producer and retailer' %} checked{% endif %} aria-describedby="dairy-producer-retailer-hint">
+              <label class="govuk-label govuk-radios__label" for="dairy-business-purpose-producer-retailer">Producer and retailer</label>
+              <div class="govuk-hint govuk-radios__hint" id="dairy-producer-retailer-hint">Unit producing milk to be sold raw or unpasteurised to the final consumer (directly or through a third party)</div>
+            </div>
+            <div class="govuk-radios__item">
+              <input class="govuk-radios__input" id="dairy-business-purpose-producer-wholesaler" name="dairy-business-purpose" type="radio" value="Producer and wholesaler"{% if answer == 'Producer and wholesaler' %} checked{% endif %} aria-describedby="dairy-producer-wholesaler-hint">
+              <label class="govuk-label govuk-radios__label" for="dairy-business-purpose-producer-wholesaler">Producer and wholesaler</label>
+              <div class="govuk-hint govuk-radios__hint" id="dairy-producer-wholesaler-hint">Unit producing milk and selling it in bulk, often directly to processors, retailers, or other buyers</div>
+            </div>
+          </div>
+        </fieldset>
+      </div>
+      <button class="govuk-button" data-module="govuk-button" type="submit">Continue</button>
+      {{ govukButton({ text: "Save and exit", href: "/", classes: "govuk-button--secondary" }) }}
+    </form>
+  </div>
+</div>
+{% endblock %}

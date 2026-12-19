@@ -1,0 +1,16 @@
+{% extends "livestock-trader-registration/layouts/main.html" %}
+{% set pageName="Registration complete" %}
+{% set serviceName="Register as a livestock trader" %}
+{% block content %}
+<div class="govuk-grid-row"><div class="govuk-grid-column-two-thirds">
+  <div class="govuk-panel govuk-panel--confirmation">
+    <h1 class="govuk-panel__title">Registration complete</h1>
+    <div class="govuk-panel__body">Your application reference number<br><strong>AO-IE6789</strong></div>
+  </div>
+  <p class="govuk-body">We have sent you a confirmation email. You will receive your unique livestock trader ID number by email in a few minutes.</p>
+  <h2 class="govuk-heading-m">What happens next</h2>
+  <p class="govuk-body">Your information will be sent to APHA.</p>
+  <p class="govuk-body"><a class="govuk-link" href="/livestock-trader#keeping-records">Learn more about record keeping as a livestock trader (AO-IE)</a></p>
+  <p class="govuk-body"><a class="govuk-link" href="#">What did you think of this service?</a> (takes 30 seconds)</p>
+</div></div>
+{% endblock %}

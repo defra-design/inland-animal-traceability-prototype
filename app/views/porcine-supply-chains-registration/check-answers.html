@@ -1,0 +1,55 @@
+{% extends "porcine-supply-chains-registration/layouts/main.html" %}
+{% from "govuk/components/back-link/macro.njk" import govukBackLink %}
+{% from "govuk/components/button/macro.njk" import govukButton %}
+{% from "govuk/components/summary-list/macro.njk" import govukSummaryList %}
+
+{% set pageName="Check your answers before submitting your registration" %}
+{% set showUserNavigation = true %}
+{% set isFinalReview = true %}
+
+{% block beforeContent %}
+  {{ super() }}
+  {{ govukBackLink({ text: "Back", href: "/holdings-summary" }) }}
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <h1 class="govuk-heading-l">{{ pageName }}</h1>
+
+    <h2 class="govuk-heading-m">Your details</h2>
+    {{ govukSummaryList({
+      rows: [
+        {
+          key: { text: "Name" },
+          value: { text: contactDetails.fullName },
+          actions: { items: [{ text: "Change", href: "/contact-details?returnTo=check-answers#full-name", visuallyHiddenText: "name" }] }
+        },
+        {
+          key: { text: "Phone number" },
+          value: { text: contactDetails.telephoneNumber },
+          actions: { items: [{ text: "Change", href: "/contact-details?returnTo=check-answers#telephone-number", visuallyHiddenText: "phone number" }] }
+        },
+        {
+          key: { text: "Email address" },
+          value: { text: contactDetails.emailAddress },
+          actions: { items: [{ text: "Change", href: "/contact-details?returnTo=check-answers#email-address", visuallyHiddenText: "email address" }] }
+        }
+      ]
+    }) }}
+
+    <h2 class="govuk-heading-m">Holdings in the supply chain</h2>
+    {% include "porcine-supply-chains-registration/includes/holding-summary-cards.html" %}
+
+    <h2 class="govuk-heading-m">Declaration</h2>
+    <p class="govuk-body">By submitting this registration, you confirm that the information you've provided is correct and that you're authorised to provide information about the holdings included in the registration.</p>
+
+    <form method="post" action="/submit-registration">
+      <div class="govuk-button-group">
+        {{ govukButton({ text: "Submit application", preventDoubleClick: true }) }}
+        {{ govukButton({ text: "Save and exit", href: "/", classes: "govuk-button--secondary" }) }}
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

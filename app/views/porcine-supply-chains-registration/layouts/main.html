@@ -1,0 +1,50 @@
+{% extends "govuk-prototype-kit/layouts/govuk-branded.njk" %}
+
+{# Settings for this prototype, in place of its old app/config.json #}
+{% set serviceName = "Apply for approval of a pig supply chain" %}
+{% set serviceUrl = "/porcine-supply-chains-registration/" %}
+{% set useServiceNavigation = false %}
+{% from "govuk/components/phase-banner/macro.njk" import govukPhaseBanner %}
+{% from "govuk/components/service-navigation/macro.njk" import govukServiceNavigation as serviceNavigation %}
+{% from "govuk/components/button/macro.njk" import govukButton %}
+{% from "govuk/components/footer/macro.njk" import govukFooter as footerComponent %}
+
+{% block govukServiceNavigation %}
+  {% if showUserNavigation %}
+    {% set userNavigationHtml %}
+      <span class="govuk-service-navigation__text">{{ userName | default("Name Surname", true) }}</span>
+      <a class="govuk-service-navigation__link govuk-!-margin-left-3" href="#">Sign out</a>
+    {% endset %}
+    {{ serviceNavigation({
+      serviceName: headerServiceName | default(serviceName, true),
+      slots: {
+        end: {
+          html: userNavigationHtml,
+          align: "inline"
+        }
+      }
+    }) }}
+  {% endif %}
+{% endblock %}
+
+{% block govukFooter %}
+  {% set clearFormHtml %}
+    <form method="post" action="/clear-form">
+      {{ govukButton({ text: "Clear form", classes: "govuk-button--secondary govuk-!-margin-bottom-3" }) }}
+    </form>
+  {% endset %}
+  {{ footerComponent({
+    meta: {
+      items: footerItems,
+      visuallyHiddenTitle: "Footer links",
+      html: clearFormHtml
+    }
+  }) }}
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukPhaseBanner({
+    tag: { text: "Alpha" },
+    html: 'This is a new service – your <a class="govuk-link" href="#">feedback</a> will help us to improve it.'
+  }) }}
+{% endblock %}

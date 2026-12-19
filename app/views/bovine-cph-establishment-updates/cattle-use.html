@@ -1,0 +1,49 @@
+{% extends "bovine-cph-establishment-updates/layouts/main.html" %}
+{% from "govuk/components/button/macro.njk" import govukButton %}
+{% set pageName="What will the cattle mainly be used for?" %}
+{% set serviceName="Apply for a county parish holding (CPH) number" %}
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    {% if error %}
+    <div class="govuk-error-summary" aria-labelledby="error-summary-title" role="alert" tabindex="-1">
+      <h2 class="govuk-error-summary__title" id="error-summary-title">There is a problem</h2>
+      <div class="govuk-error-summary__body">
+        <ul class="govuk-list govuk-error-summary__list">
+          <li><a href="#cattle-main-use-beef">{{ error }}</a></li>
+        </ul>
+      </div>
+    </div>
+    {% endif %}
+
+    <a href="/cattle-contact-details" class="govuk-back-link">Back</a>
+    <form method="post" action="/cattle-use">
+      <div class="govuk-form-group{% if error %} govuk-form-group--error{% endif %}">
+        <fieldset class="govuk-fieldset"{% if error %} aria-describedby="cattle-main-use-error"{% endif %}>
+          <legend class="govuk-fieldset__legend govuk-fieldset__legend--xl">
+            <span class="govuk-caption-xl">Cattle</span>
+            <h1 class="govuk-fieldset__heading">What will the cattle mainly be used for?</h1>
+          </legend>
+          {% if error %}<p class="govuk-error-message" id="cattle-main-use-error"><span class="govuk-visually-hidden">Error:</span> {{ error }}</p>{% endif %}
+          <div class="govuk-radios" data-module="govuk-radios">
+            <div class="govuk-radios__item">
+              <input class="govuk-radios__input" id="cattle-main-use-beef" name="cattle-main-use" type="radio" value="Beef"{% if answer == 'Beef' %} checked{% endif %}>
+              <label class="govuk-label govuk-radios__label" for="cattle-main-use-beef">Beef</label>
+            </div>
+            <div class="govuk-radios__item">
+              <input class="govuk-radios__input" id="cattle-main-use-calf-rearer" name="cattle-main-use" type="radio" value="Calf rearer"{% if answer == 'Calf rearer' %} checked{% endif %}>
+              <label class="govuk-label govuk-radios__label" for="cattle-main-use-calf-rearer">Calf rearer</label>
+            </div>
+            <div class="govuk-radios__item">
+              <input class="govuk-radios__input" id="cattle-main-use-dairy" name="cattle-main-use" type="radio" value="Dairy"{% if answer == 'Dairy' %} checked{% endif %}>
+              <label class="govuk-label govuk-radios__label" for="cattle-main-use-dairy">Dairy</label>
+            </div>
+          </div>
+        </fieldset>
+      </div>
+      <button class="govuk-button" data-module="govuk-button" type="submit">Continue</button>
+      {{ govukButton({ text: "Save and exit", href: "/", classes: "govuk-button--secondary" }) }}
+    </form>
+  </div>
+</div>
+{% endblock %}

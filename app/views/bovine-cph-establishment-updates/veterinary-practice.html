@@ -1,0 +1,34 @@
+{% extends "bovine-cph-establishment-updates/layouts/main.html" %}
+{% from "govuk/components/button/macro.njk" import govukButton %}
+{% set pageName="What veterinary practice do you use for TB testing?" %}
+{% set serviceName="Apply for a county parish holding (CPH) number" %}
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    {% if error %}
+    <div class="govuk-error-summary" aria-labelledby="error-summary-title" role="alert" tabindex="-1">
+      <h2 class="govuk-error-summary__title" id="error-summary-title">There is a problem</h2>
+      <div class="govuk-error-summary__body">
+        <ul class="govuk-list govuk-error-summary__list">
+          <li><a href="#veterinary-practice">{{ error }}</a></li>
+        </ul>
+      </div>
+    </div>
+    {% endif %}
+
+    <a href="/other-cattle-herds" class="govuk-back-link">Back</a>
+    <form method="post" action="/veterinary-practice">
+      <div class="govuk-form-group{% if error %} govuk-form-group--error{% endif %}">
+        <span class="govuk-caption-xl">Cattle</span>
+        <h1 class="govuk-heading-xl">What veterinary practice do you use for TB testing?</h1>
+        <div class="govuk-hint" id="veterinary-practice-hint">The Animal and Plant Health Agency (APHA) use this information to create a work schedule</div>
+        {% if error %}<p class="govuk-error-message" id="veterinary-practice-error"><span class="govuk-visually-hidden">Error:</span> {{ error }}</p>{% endif %}
+        <label class="govuk-label govuk-visually-hidden" for="veterinary-practice">What veterinary practice do you use for TB testing?</label>
+        <input class="govuk-input{% if error %} govuk-input--error{% endif %}" id="veterinary-practice" name="veterinary-practice" type="text" value="{{ veterinaryPractice }}"{% if error %} aria-describedby="veterinary-practice-hint veterinary-practice-error"{% else %} aria-describedby="veterinary-practice-hint"{% endif %}>
+      </div>
+      <button class="govuk-button" data-module="govuk-button" type="submit">Continue</button>
+      {{ govukButton({ text: "Save and exit", href: "/", classes: "govuk-button--secondary" }) }}
+    </form>
+  </div>
+</div>
+{% endblock %}

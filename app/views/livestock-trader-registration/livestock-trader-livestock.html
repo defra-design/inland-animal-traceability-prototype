@@ -1,0 +1,30 @@
+{% extends "livestock-trader-registration/layouts/main.html" %}
+{% set pageName = "What livestock does your business buy, sell, trade or gather?" if registration.type == 'business' else "What livestock do you buy, sell, trade or gather?" %}
+{% set serviceName="Register as a livestock trader" %}
+{% set speciesOptions = ["Cattle", "Camelids", "Deer", "Goats", "Pigs", "Sheep", "More than 50 poultry", "Less than 50 poultry or other captive birds", "Racing pigeons"] %}
+{% block content %}
+<div class="govuk-grid-row"><div class="govuk-grid-column-two-thirds">
+  <a href="{% if registration.type == 'business' %}/livestock-trader/business-address{% else %}/livestock-trader/type{% endif %}" class="govuk-back-link">Back</a>
+  <form method="post" action="/livestock-trader/livestock">
+    <h1 class="govuk-heading-xl">{% if registration.type == 'business' %}What livestock does your business buy, sell, trade or gather?{% else %}What livestock do you buy, sell, trade or gather?{% endif %}</h1>
+    <p class="govuk-body">Select all that apply</p>
+    <div class="govuk-form-group"><div class="govuk-checkboxes" data-module="govuk-checkboxes">
+      {% for species in speciesOptions %}
+      <div class="govuk-checkboxes__item">
+        <input class="govuk-checkboxes__input" id="species-{{ loop.index }}" name="species" type="checkbox" value="{{ species }}" {% if registration.species and species in registration.species %}checked{% endif %}>
+        <label class="govuk-label govuk-checkboxes__label" for="species-{{ loop.index }}">{{ species }}</label>
+        {% if species == "Cattle" %}<div class="govuk-hint govuk-checkboxes__hint">Includes bison and buffalo</div>{% endif %}
+        {% if species == "Camelids" %}<div class="govuk-hint govuk-checkboxes__hint">For example alpacas, camels and llamas</div>{% endif %}
+        {% if species == "More than 50 poultry" or species == "Less than 50 poultry or other captive birds" %}
+          <div class="govuk-hint govuk-checkboxes__hint">{% if registration.type == 'business' %}Includes pigeons only racing domestically{% else %}Includes racing pigeons domestically{% endif %}</div>
+        {% endif %}
+        {% if species == "Racing pigeons" %}
+          <div class="govuk-hint govuk-checkboxes__hint">{% if registration.type == 'business' %}For pigeons only racing to the EU{% else %}For pigeons racing to the EU only{% endif %}</div>
+        {% endif %}
+      </div>
+      {% endfor %}
+    </div></div>
+    <button class="govuk-button" data-module="govuk-button" type="submit">Continue</button>
+  </form>
+</div></div>
+{% endblock %}

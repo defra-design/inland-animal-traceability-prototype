@@ -1,0 +1,13 @@
+{% extends "govuk-prototype-kit/layouts/govuk-branded.njk" %}
+
+{# Settings for this prototype, in place of its old app/config.json #}
+{% set serviceName = "CPH Updates" %}
+{% set serviceUrl = "/bovine-cph-establishment-updates/" %}
+{% from "govuk/components/phase-banner/macro.njk" import govukPhaseBanner %}
+
+{% block beforeContent %}
+	{{ govukPhaseBanner({
+		tag: { text: "Prototype" },
+		text: "This is a tactical prototype for policy conversations - it is not a real service and stores nothing."
+	}) }}
+{% endblock %}

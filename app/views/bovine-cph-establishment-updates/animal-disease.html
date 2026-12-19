@@ -1,0 +1,19 @@
+{% extends "bovine-cph-establishment-updates/layouts/main.html" %}
+{% from "govuk/components/button/macro.njk" import govukButton %}
+{% set pageName="Animal disease" %}
+{% set serviceName="Apply for a county parish holding (CPH) number" %}
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <a href="/rural-payments" class="govuk-back-link">Back</a>
+    <h1 class="govuk-heading-xl">Animal disease</h1>
+    <p class="govuk-body">The next part of this service will ask you questions to prevent the spread of animal disease. The questions are specific to the livestock you'll keep.</p>
+    <p class="govuk-body">The Rural Payments Agency (RPA) will share your answers with the Animal and Plant Health Agency (APHA).</p>
+    <p class="govuk-body">If you're going to keep cattle, the RPA will also share your answers with the British Cattle Movement Service (BCMS).</p>
+    <form method="post" action="/animal-disease">
+      <button class="govuk-button" data-module="govuk-button" type="submit">Continue</button>
+      {{ govukButton({ text: "Save and exit", href: "/", classes: "govuk-button--secondary" }) }}
+    </form>
+  </div>
+</div>
+{% endblock %}

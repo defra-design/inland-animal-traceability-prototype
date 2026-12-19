@@ -1,0 +1,27 @@
+{% extends "porcine-supply-chains-registration/layouts/main.html" %}
+{% from "govuk/components/back-link/macro.njk" import govukBackLink %}
+{% from "govuk/components/button/macro.njk" import govukButton %}
+
+{% set pageName="You have added " + holdings.length + (" holding" if holdings.length == 1 else " holdings") + " to this supply chain" %}
+{% set showUserNavigation = true %}
+
+{% block beforeContent %}
+  {{ super() }}
+  {{ govukBackLink({ text: "Back", href: backUrl }) }}
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <h1 class="govuk-heading-l">{{ pageName }}</h1>
+
+    {% include "porcine-supply-chains-registration/includes/holding-summary-cards.html" %}
+
+    <div class="govuk-button-group">
+      {{ govukButton({ text: "Continue", href: "/check-answers" }) }}
+      {{ govukButton({ text: "Add another", href: "/cph-number?new=1", classes: "govuk-button--secondary" }) }}
+      {{ govukButton({ text: "Save and exit", href: "/", classes: "govuk-button--secondary" }) }}
+    </div>
+  </div>
+</div>
+{% endblock %}

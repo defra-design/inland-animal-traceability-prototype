@@ -1,0 +1,59 @@
+{% extends "livestock-trader-registration/layouts/main.html" %}
+{% from "govuk/components/button/macro.njk" import govukButton %}
+
+{% set pageName="Register as a livestock trader" %}
+{% set serviceName="Register as a livestock trader" %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <h1 class="govuk-heading-xl">Register as a livestock trader</h1>
+    <p class="govuk-body">An assembly operator independent of an establishment (AO-IE) or livestock trader is a person who buys, sells, collects or moves livestock between holdings as part of a trading business and does not operate from their own registered livestock premises.</p>
+
+    <h2 class="govuk-heading-m">Who can register as a livestock trader</h2>
+    <p class="govuk-body">To comply with new regulations in England, Scotland and Wales, you may need to register as a livestock trader if you:</p>
+    <ul class="govuk-list govuk-list--bullet">
+      <li>buy and sell livestock without keeping them at your own registered holding</li>
+      <li>collect livestock from different keepers before moving them on</li>
+      <li>trade livestock without operating from a registered market or livestock premises</li>
+      <li>gather livestock at a location that does not have a <a class="govuk-link" href="#">County Parish Holding (CPH) number</a></li>
+    </ul>
+
+    <p class="govuk-body">You do not have to register as a livestock trader if you:</p>
+    <ul class="govuk-list govuk-list--bullet">
+      <li>have a registered holding, market or livestock premises</li>
+      <li>have a licence or registration for holding events or food business processing</li>
+      <li>have type 1 or type 2 transporter authorisation</li>
+      <li>gather livestock at a location that has a CPH number</li>
+    </ul>
+
+    {{ govukButton({ text: "Start now", href: "/livestock-trader/start", isStartButton: true }) }}
+
+    <h2 class="govuk-heading-m" id="keeping-records">Keeping records</h2>
+    <p class="govuk-body">You need to keep records of any livestock you buy, sell, collect or move for 3 years. You need to keep records of:</p>
+    <ul class="govuk-list govuk-list--bullet">
+      <li>reference numbers of animal documents</li>
+      <li>dates of purchase</li>
+      <li>the name and address of the person or business you bought them from</li>
+      <li>dates of sale</li>
+      <li>the name and address of the person or business you sold them to</li>
+      <li>establishments livestock were moved between</li>
+      <li>the license plate or registration number of the transport animals have been on</li>
+    </ul>
+    <p class="govuk-body">You may be asked to submit your records to the Animal and Plant Health Agency (APHA).</p>
+    <p class="govuk-body"><a class="govuk-link" href="#">Downloadable record keeping spreadsheet</a></p>
+
+    <h2 class="govuk-heading-m">If anything changes</h2>
+    <p class="govuk-body">You must report any changes to your registered details to APHA by email as soon as possible and within 30 days of the change.</p>
+    <p class="govuk-body"><a class="govuk-link" href="#">Update your details</a></p>
+    <p class="govuk-body">This includes changes to your:</p>
+    <ul class="govuk-list govuk-list--bullet">
+      <li>name</li>
+      <li>address</li>
+      <li>business name</li>
+      <li>telephone number or email address</li>
+    </ul>
+    <p class="govuk-body">You must also inform APHA if you stop trading livestock.</p>
+  </div>
+</div>
+{% endblock %}

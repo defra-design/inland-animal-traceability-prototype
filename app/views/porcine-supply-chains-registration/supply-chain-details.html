@@ -1,0 +1,55 @@
+{% extends "porcine-supply-chains-registration/layouts/main.html" %}
+{% from "govuk/components/back-link/macro.njk" import govukBackLink %}
+{% from "govuk/components/tag/macro.njk" import govukTag %}
+{% from "govuk/components/summary-list/macro.njk" import govukSummaryList %}
+
+{% set pageName="Pig supply chain " + application.reference %}
+{% set headerServiceName="Pig supply chains" %}
+{% set showUserNavigation = true %}
+{% set readOnly = true %}
+
+{% block beforeContent %}
+  {{ super() }}
+  {{ govukBackLink({ text: "Back", href: "/supply-chains" }) }}
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <h1 class="govuk-heading-l">{{ pageName }}</h1>
+    {% set changeUrl = "/contact-details?applicationReference=" + application.reference %}
+    {% set statusHtml %}
+      {{ govukTag({ text: "Pending approval", classes: "govuk-tag--grey" }) }}
+    {% endset %}
+    {{ govukSummaryList({
+      rows: [
+        {
+          key: { text: "Responsible person" },
+          value: { text: contactDetails.fullName },
+          actions: { items: [{ text: "Change", href: changeUrl + "#full-name", visuallyHiddenText: "responsible person" }] }
+        },
+        {
+          key: { text: "Phone number" },
+          value: { text: contactDetails.telephoneNumber },
+          actions: { items: [{ text: "Change", href: changeUrl + "#telephone-number", visuallyHiddenText: "phone number" }] }
+        },
+        {
+          key: { text: "Email address" },
+          value: { text: contactDetails.emailAddress },
+          actions: { items: [{ text: "Change", href: changeUrl + "#email-address", visuallyHiddenText: "email address" }] }
+        },
+        {
+          key: { text: "Date of application" },
+          value: { text: dateLabel }
+        },
+        {
+          key: { text: "Status" },
+          value: { html: statusHtml }
+        }
+      ]
+    }) }}
+    <h2 class="govuk-heading-m">Holdings in the supply chain</h2>
+    {% include "porcine-supply-chains-registration/includes/holding-summary-cards.html" %}
+  </div>
+</div>
+{% endblock %}

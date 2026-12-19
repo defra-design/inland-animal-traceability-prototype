@@ -1,0 +1,348 @@
+{% extends "bovine-cph-establishment-updates/layouts/main.html" %}
+{% set pageName="Check your answers" %}
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <a href="/security-for-account" class="govuk-back-link">Back</a>
+    <h1 class="govuk-heading-xl">Check your answers</h1>
+
+    <form method="post" action="/country-selected">
+      {% if confirmationEmailError %}
+      <div class="govuk-error-summary" aria-labelledby="error-summary-title" role="alert" tabindex="-1">
+        <h2 class="govuk-error-summary__title" id="error-summary-title">There is a problem</h2>
+        <div class="govuk-error-summary__body">
+          <ul class="govuk-list govuk-error-summary__list">
+            <li><a href="#confirmation-email">{{ confirmationEmailError }}</a></li>
+          </ul>
+        </div>
+      </div>
+      {% endif %}
+
+      <h2 class="govuk-heading-m">About you</h2>
+      <dl class="govuk-summary-list">
+        <div class="govuk-summary-list__row">
+          <dt class="govuk-summary-list__key">Are you 18 or older?</dt>
+          <dd class="govuk-summary-list__value">{{ over18 | capitalize }}</dd>
+          <dd class="govuk-summary-list__actions"><a class="govuk-link" href="/are-you-18-or-older">Change<span class="govuk-visually-hidden"> age answer</span></a></dd>
+        </div>
+        <div class="govuk-summary-list__row">
+          <dt class="govuk-summary-list__key">Are you a hobbyist keeper or a business?</dt>
+          <dd class="govuk-summary-list__value">{% if businessType == 'hobbyist' %}I'm a hobbyist keeper{% else %}I'm registering on behalf of a business{% endif %}</dd>
+          <dd class="govuk-summary-list__actions"><a class="govuk-link" href="/business-or-hobbyist">Change<span class="govuk-visually-hidden"> business or hobbyist answer</span></a></dd>
+        </div>
+      </dl>
+
+      <h2 class="govuk-heading-m">Livestock details</h2>
+      <dl class="govuk-summary-list">
+        <div class="govuk-summary-list__row">
+          <dt class="govuk-summary-list__key">What country will you keep livestock in?</dt>
+          <dd class="govuk-summary-list__value">{{ country }}</dd>
+          <dd class="govuk-summary-list__actions"><a class="govuk-link" href="/select-country">Change<span class="govuk-visually-hidden"> country answer</span></a></dd>
+        </div>
+        <div class="govuk-summary-list__row">
+          <dt class="govuk-summary-list__key">What livestock will you keep?</dt>
+          <dd class="govuk-summary-list__value">{% for item in livestock %}{{ item }}{% if not loop.last %}<br>{% endif %}{% endfor %}</dd>
+          <dd class="govuk-summary-list__actions"><a class="govuk-link" href="/select-livestock">Change<span class="govuk-visually-hidden"> livestock answer</span></a></dd>
+        </div>
+        <div class="govuk-summary-list__row">
+          <dt class="govuk-summary-list__key">How long will you keep livestock for?</dt>
+          <dd class="govuk-summary-list__value">{{ occupancyPeriod }}</dd>
+          <dd class="govuk-summary-list__actions"><a class="govuk-link" href="/occupancy-period">Change<span class="govuk-visually-hidden"> occupancy answer</span></a></dd>
+        </div>
+        <div class="govuk-summary-list__row">
+          <dt class="govuk-summary-list__key">What date will the livestock arrive?</dt>
+          <dd class="govuk-summary-list__value">{{ arrivalDate.day }}/{{ arrivalDate.month }}/{{ arrivalDate.year }}</dd>
+          <dd class="govuk-summary-list__actions"><a class="govuk-link" href="/arrival-date">Change<span class="govuk-visually-hidden"> arrival date</span></a></dd>
+        </div>
+      </dl>
+
+      <h2 class="govuk-heading-m">Contact details</h2>
+      <dl class="govuk-summary-list">
+        <div class="govuk-summary-list__row">
+          <dt class="govuk-summary-list__key">Title (optional)</dt>
+          <dd class="govuk-summary-list__value">{% if applicantName.title %}{{ applicantName.title }}{% else %}Not provided{% endif %}</dd>
+          <dd class="govuk-summary-list__actions"><a class="govuk-link" href="/applicant-name">Change<span class="govuk-visually-hidden"> title</span></a></dd>
+        </div>
+        <div class="govuk-summary-list__row">
+          <dt class="govuk-summary-list__key">First name</dt>
+          <dd class="govuk-summary-list__value">{{ applicantName.firstName }}</dd>
+          <dd class="govuk-summary-list__actions"><a class="govuk-link" href="/applicant-name">Change<span class="govuk-visually-hidden"> first name</span></a></dd>
+        </div>
+        <div class="govuk-summary-list__row">
+          <dt class="govuk-summary-list__key">Middle name (optional)</dt>
+          <dd class="govuk-summary-list__value">{% if applicantName.middleName %}{{ applicantName.middleName }}{% else %}Not provided{% endif %}</dd>
+          <dd class="govuk-summary-list__actions"><a class="govuk-link" href="/applicant-name">Change<span class="govuk-visually-hidden"> middle name</span></a></dd>
+        </div>
+        <div class="govuk-summary-list__row">
+          <dt class="govuk-summary-list__key">Last name</dt>
+          <dd class="govuk-summary-list__value">{{ applicantName.lastName }}</dd>
+          <dd class="govuk-summary-list__actions"><a class="govuk-link" href="/applicant-name">Change<span class="govuk-visually-hidden"> last name</span></a></dd>
+        </div>
+        <div class="govuk-summary-list__row">
+          <dt class="govuk-summary-list__key">What's your main phone number?</dt>
+          <dd class="govuk-summary-list__value">{{ phoneNumbers.main }}</dd>
+          <dd class="govuk-summary-list__actions"><a class="govuk-link" href="/phone-numbers">Change<span class="govuk-visually-hidden"> main phone number</span></a></dd>
+        </div>
+        <div class="govuk-summary-list__row">
+          <dt class="govuk-summary-list__key">What's your second phone number? (optional)</dt>
+          <dd class="govuk-summary-list__value">{% if phoneNumbers.second %}{{ phoneNumbers.second }}{% else %}Not provided{% endif %}</dd>
+          <dd class="govuk-summary-list__actions"><a class="govuk-link" href="/phone-numbers">Change<span class="govuk-visually-hidden"> second phone number</span></a></dd>
+        </div>
+        <div class="govuk-summary-list__row">
+          <dt class="govuk-summary-list__key">What's your email address?</dt>
+          <dd class="govuk-summary-list__value">{{ emailAddress }}</dd>
+          <dd class="govuk-summary-list__actions"><a class="govuk-link" href="/email-address">Change<span class="govuk-visually-hidden"> email address</span></a></dd>
+        </div>
+        <div class="govuk-summary-list__row">
+          <dt class="govuk-summary-list__key">What's your home address?</dt>
+          <dd class="govuk-summary-list__value">{% if homeAddress.buildingName %}{{ homeAddress.buildingName }}<br>{% endif %}{{ homeAddress.addressLine1 }}<br>{% if homeAddress.addressLine2 %}{{ homeAddress.addressLine2 }}<br>{% endif %}{{ homeAddress.town }}<br>{{ homeAddress.postcode }}</dd>
+          <dd class="govuk-summary-list__actions"><a class="govuk-link" href="/home-address/manual">Change<span class="govuk-visually-hidden"> home address</span></a></dd>
+        </div>
+      </dl>
+
+      <h2 class="govuk-heading-m">Where you keep livestock</h2>
+      <dl class="govuk-summary-list">
+        <div class="govuk-summary-list__row">
+          <dt class="govuk-summary-list__key">Will you keep livestock at your home address?</dt>
+          <dd class="govuk-summary-list__value">{{ keepsLivestockAtHome | capitalize }}</dd>
+          <dd class="govuk-summary-list__actions"><a class="govuk-link" href="/livestock-at-home">Change<span class="govuk-visually-hidden"> livestock at home answer</span></a></dd>
+        </div>
+        {% if keepsLivestockAtHome == 'no' %}
+        <div class="govuk-summary-list__row">
+          <dt class="govuk-summary-list__key">What's the address where you'll keep livestock?</dt>
+          <dd class="govuk-summary-list__value">{% if livestockAddress.buildingName %}{{ livestockAddress.buildingName }}<br>{% endif %}{{ livestockAddress.addressLine1 }}<br>{% if livestockAddress.addressLine2 %}{{ livestockAddress.addressLine2 }}<br>{% endif %}{{ livestockAddress.town }}<br>{{ livestockAddress.postcode }}</dd>
+          <dd class="govuk-summary-list__actions"><a class="govuk-link" href="/livestock-address/manual">Change<span class="govuk-visually-hidden"> livestock address</span></a></dd>
+        </div>
+        {% endif %}
+        <div class="govuk-summary-list__row">
+          <dt class="govuk-summary-list__key">Do you own the land?</dt>
+          <dd class="govuk-summary-list__value">{{ ownsLand | capitalize }}</dd>
+          <dd class="govuk-summary-list__actions"><a class="govuk-link" href="/land-ownership">Change<span class="govuk-visually-hidden"> land ownership</span></a></dd>
+        </div>
+        {% if ownsLand == 'no' %}
+        <div class="govuk-summary-list__row">
+          <dt class="govuk-summary-list__key">Is your tenancy agreement for more than one year?</dt>
+          <dd class="govuk-summary-list__value">{{ tenancyOverOneYear | capitalize }}</dd>
+          <dd class="govuk-summary-list__actions"><a class="govuk-link" href="/tenancy-duration">Change<span class="govuk-visually-hidden"> tenancy duration</span></a></dd>
+        </div>
+        <div class="govuk-summary-list__row">
+          <dt class="govuk-summary-list__key">Does the landowner have a CPH number?</dt>
+          <dd class="govuk-summary-list__value">{{ landownerHasCph | capitalize }}</dd>
+          <dd class="govuk-summary-list__actions"><a class="govuk-link" href="/landowner-cph">Change<span class="govuk-visually-hidden"> landowner CPH answer</span></a></dd>
+        </div>
+        {% endif %}
+        <div class="govuk-summary-list__row">
+          <dt class="govuk-summary-list__key">How many fields are at this location?</dt>
+          <dd class="govuk-summary-list__value">{{ fieldsCount }}</dd>
+          <dd class="govuk-summary-list__actions"><a class="govuk-link" href="/fields-count">Change<span class="govuk-visually-hidden"> fields count</span></a></dd>
+        </div>
+        <div class="govuk-summary-list__row">
+          <dt class="govuk-summary-list__key">How many livestock housing facilities or shelters are at this location?</dt>
+          <dd class="govuk-summary-list__value">{{ housingCount }}</dd>
+          <dd class="govuk-summary-list__actions"><a class="govuk-link" href="/housing-count">Change<span class="govuk-visually-hidden"> housing count</span></a></dd>
+        </div>
+        {% for location in livestockLocations %}
+        <div class="govuk-summary-list__row">
+          <dt class="govuk-summary-list__key">Location {{ loop.index }}</dt>
+          <dd class="govuk-summary-list__value">Easting {{ location.easting }}<br>Northing {{ location.northing }}<br>Latitude {{ location.latitude }}<br>Longitude {{ location.longitude }}<br>Area: {{ location.areaHectares }} hectares</dd>
+          <dd class="govuk-summary-list__actions"><a class="govuk-link" href="/livestock-location?index={{ loop.index0 }}">Change<span class="govuk-visually-hidden"> location {{ loop.index }}</span></a></dd>
+        </div>
+        {% endfor %}
+        <div class="govuk-summary-list__row">
+          <dt class="govuk-summary-list__key">Does this location have a farm shop?</dt>
+          <dd class="govuk-summary-list__value">{{ facilities.farmShop | capitalize }}</dd>
+          <dd class="govuk-summary-list__actions"><a class="govuk-link" href="/farm-shop">Change<span class="govuk-visually-hidden"> farm shop answer</span></a></dd>
+        </div>
+        <div class="govuk-summary-list__row">
+          <dt class="govuk-summary-list__key">Does this location have an isolation facility?</dt>
+          <dd class="govuk-summary-list__value">{{ facilities.isolationFacility | capitalize }}</dd>
+          <dd class="govuk-summary-list__actions"><a class="govuk-link" href="/isolation-facility">Change<span class="govuk-visually-hidden"> isolation facility answer</span></a></dd>
+        </div>
+        <div class="govuk-summary-list__row">
+          <dt class="govuk-summary-list__key">Does this location have a milking facility?</dt>
+          <dd class="govuk-summary-list__value">{{ facilities.milkingFacility | capitalize }}</dd>
+          <dd class="govuk-summary-list__actions"><a class="govuk-link" href="/milking-facility">Change<span class="govuk-visually-hidden"> milking facility answer</span></a></dd>
+        </div>
+        <div class="govuk-summary-list__row">
+          <dt class="govuk-summary-list__key">Does this location have a slaughter facility?</dt>
+          <dd class="govuk-summary-list__value">{{ facilities.slaughterFacility | capitalize }}</dd>
+          <dd class="govuk-summary-list__actions"><a class="govuk-link" href="/slaughter-facility">Change<span class="govuk-visually-hidden"> slaughter facility answer</span></a></dd>
+        </div>
+        <div class="govuk-summary-list__row">
+          <dt class="govuk-summary-list__key">Is there an outdoor fenced paddock with access to shelter?</dt>
+          <dd class="govuk-summary-list__value">{{ facilities.outdoorPaddock | capitalize }}</dd>
+          <dd class="govuk-summary-list__actions"><a class="govuk-link" href="/outdoor-paddock">Change<span class="govuk-visually-hidden"> outdoor paddock answer</span></a></dd>
+        </div>
+        <div class="govuk-summary-list__row">
+          <dt class="govuk-summary-list__key">Are there any badger sets at this location?</dt>
+          <dd class="govuk-summary-list__value">{{ facilities.badgerSets | capitalize }}</dd>
+          <dd class="govuk-summary-list__actions"><a class="govuk-link" href="/badger-sets">Change<span class="govuk-visually-hidden"> badger sets answer</span></a></dd>
+        </div>
+        <div class="govuk-summary-list__row">
+          <dt class="govuk-summary-list__key">Are there any holiday lets at this location?</dt>
+          <dd class="govuk-summary-list__value">{{ facilities.holidayLets | capitalize }}</dd>
+          <dd class="govuk-summary-list__actions"><a class="govuk-link" href="/holiday-lets">Change<span class="govuk-visually-hidden"> holiday lets answer</span></a></dd>
+        </div>
+        <div class="govuk-summary-list__row">
+          <dt class="govuk-summary-list__key">Is there any open water at this location?</dt>
+          <dd class="govuk-summary-list__value">{{ facilities.openWater | capitalize }}</dd>
+          <dd class="govuk-summary-list__actions"><a class="govuk-link" href="/open-water">Change<span class="govuk-visually-hidden"> open water answer</span></a></dd>
+        </div>
+        <div class="govuk-summary-list__row">
+          <dt class="govuk-summary-list__key">Is there public access to this location?</dt>
+          <dd class="govuk-summary-list__value">{{ facilities.publicAccess | capitalize }}</dd>
+          <dd class="govuk-summary-list__actions"><a class="govuk-link" href="/public-access">Change<span class="govuk-visually-hidden"> public access answer</span></a></dd>
+        </div>
+        <div class="govuk-summary-list__row">
+          <dt class="govuk-summary-list__key">Do you have livestock on neighbouring land?</dt>
+          <dd class="govuk-summary-list__value">{{ facilities.neighbouringLand | capitalize }}</dd>
+          <dd class="govuk-summary-list__actions"><a class="govuk-link" href="/neighbouring-land">Change<span class="govuk-visually-hidden"> neighbouring land answer</span></a></dd>
+        </div>
+      </dl>
+
+      <h2 class="govuk-heading-m">Other information</h2>
+      <dl class="govuk-summary-list">
+        <div class="govuk-summary-list__row">
+          <dt class="govuk-summary-list__key">Do you want to add a second contact?</dt>
+          <dd class="govuk-summary-list__value">{{ addSecondContact | capitalize }}</dd>
+          <dd class="govuk-summary-list__actions"><a class="govuk-link" href="/second-contact">Change<span class="govuk-visually-hidden"> second contact answer</span></a></dd>
+        </div>
+        {% if addSecondContact == 'yes' %}
+        <div class="govuk-summary-list__row">
+          <dt class="govuk-summary-list__key">Contact details of the second contact</dt>
+          <dd class="govuk-summary-list__value">{% if secondContact.title %}{{ secondContact.title }} {% endif %}{{ secondContact.firstName }} {% if secondContact.middleName %}{{ secondContact.middleName }} {% endif %}{{ secondContact.lastName }}<br>{{ secondContact.phoneNumber }}<br>{{ secondContact.emailAddress }}</dd>
+          <dd class="govuk-summary-list__actions"><a class="govuk-link" href="/second-contact-details">Change<span class="govuk-visually-hidden"> second contact details</span></a></dd>
+        </div>
+        <div class="govuk-summary-list__row">
+          <dt class="govuk-summary-list__key">Address for the second contact</dt>
+          <dd class="govuk-summary-list__value">{% if secondContactAddress.buildingName %}{{ secondContactAddress.buildingName }}<br>{% endif %}{{ secondContactAddress.addressLine1 }}<br>{% if secondContactAddress.addressLine2 %}{{ secondContactAddress.addressLine2 }}<br>{% endif %}{{ secondContactAddress.town }}<br>{{ secondContactAddress.postcode }}</dd>
+          <dd class="govuk-summary-list__actions"><a class="govuk-link" href="/second-contact-address">Change<span class="govuk-visually-hidden"> second contact address</span></a></dd>
+        </div>
+        {% endif %}
+        <div class="govuk-summary-list__row">
+          <dt class="govuk-summary-list__key">Do you want to tell the Rural Payments Agency anything else?</dt>
+          <dd class="govuk-summary-list__value">{{ wantsAdditionalInformation | capitalize }}{% if additionalInformation %}<br>{{ additionalInformation }}{% endif %}</dd>
+          <dd class="govuk-summary-list__actions"><a class="govuk-link" href="/additional-information">Change<span class="govuk-visually-hidden"> additional information</span></a></dd>
+        </div>
+      </dl>
+
+      <h2 class="govuk-heading-m">Rural payments</h2>
+      <dl class="govuk-summary-list">
+        <div class="govuk-summary-list__row">
+          <dt class="govuk-summary-list__key">Do you intend to claim funding from the RPA?</dt>
+          <dd class="govuk-summary-list__value">{{ intendsToClaimRpaFunding | capitalize }}</dd>
+          <dd class="govuk-summary-list__actions"><a class="govuk-link" href="/rural-payments">Change<span class="govuk-visually-hidden"> RPA funding answer</span></a></dd>
+        </div>
+      </dl>
+
+      {% if cattleKeeperContactSameAsApplicant %}
+      <h2 class="govuk-heading-m">Cattle</h2>
+      <dl class="govuk-summary-list">
+        <div class="govuk-summary-list__row">
+          <dt class="govuk-summary-list__key">Are the contact details for the cattle keeper the same as the person applying for the CPH number?</dt>
+          <dd class="govuk-summary-list__value">{{ cattleKeeperContactSameAsApplicant | capitalize }}</dd>
+          <dd class="govuk-summary-list__actions"><a class="govuk-link" href="/cattle-contact-details">Change<span class="govuk-visually-hidden"> cattle keeper contact details</span></a></dd>
+        </div>
+        {% if cattleKeeperContactSameAsApplicant == 'yes' %}
+        <div class="govuk-summary-list__row">
+          <dt class="govuk-summary-list__key">What will the cattle mainly be used for?</dt>
+          <dd class="govuk-summary-list__value">{{ cattleMainUse }}</dd>
+          <dd class="govuk-summary-list__actions"><a class="govuk-link" href="/cattle-use">Change<span class="govuk-visually-hidden"> cattle use</span></a></dd>
+        </div>
+        {% if cattleMainUse == 'Beef' %}
+        <div class="govuk-summary-list__row">
+          <dt class="govuk-summary-list__key">What is the primary business purpose for keeping cattle for beef?</dt>
+          <dd class="govuk-summary-list__value">{{ beefBusinessPurpose }}</dd>
+          <dd class="govuk-summary-list__actions"><a class="govuk-link" href="/beef-business-purpose">Change<span class="govuk-visually-hidden"> beef cattle business purpose</span></a></dd>
+        </div>
+        {% endif %}
+        {% if cattleMainUse == 'Dairy' %}
+        <div class="govuk-summary-list__row">
+          <dt class="govuk-summary-list__key">What is the primary business purpose for keeping cattle for dairy?</dt>
+          <dd class="govuk-summary-list__value">{{ dairyBusinessPurpose }}</dd>
+          <dd class="govuk-summary-list__actions"><a class="govuk-link" href="/dairy-business-purpose">Change<span class="govuk-visually-hidden"> dairy cattle business purpose</span></a></dd>
+        </div>
+        {% endif %}
+        <div class="govuk-summary-list__row">
+          <dt class="govuk-summary-list__key">How many cattle will you keep, on average?</dt>
+          <dd class="govuk-summary-list__value">{{ averageCattleCount }}</dd>
+          <dd class="govuk-summary-list__actions"><a class="govuk-link" href="/cattle-count">Change<span class="govuk-visually-hidden"> average cattle count</span></a></dd>
+        </div>
+        <div class="govuk-summary-list__row">
+          <dt class="govuk-summary-list__key">Are the cattle already on site?</dt>
+          <dd class="govuk-summary-list__value">{{ cattleAlreadyOnSite | capitalize }}</dd>
+          <dd class="govuk-summary-list__actions"><a class="govuk-link" href="/cattle-already-on-site">Change<span class="govuk-visually-hidden"> cattle already on site</span></a></dd>
+        </div>
+        <div class="govuk-summary-list__row">
+          <dt class="govuk-summary-list__key">How do you want to provide the ear tag numbers for cattle on your holding?</dt>
+          <dd class="govuk-summary-list__value">{% if cattleEarTagMethod == 'manual' %}I'll manually enter the cattle ear tag numbers{% elif cattleEarTagMethod == 'bulk-upload' %}I'll upload the cattle ear tag numbers in bulk{% else %}I'll email the cattle ear tag numbers to the British Cattle Movement Service (BCMS) at a later date{% endif %}</dd>
+          <dd class="govuk-summary-list__actions"><a class="govuk-link" href="/ear-tag-numbers">Change<span class="govuk-visually-hidden"> ear tag method</span></a></dd>
+        </div>
+        <div class="govuk-summary-list__row">
+          <dt class="govuk-summary-list__key">Do you have any other cattle herds?</dt>
+          <dd class="govuk-summary-list__value">{{ hasOtherCattleHerds | capitalize }}</dd>
+          <dd class="govuk-summary-list__actions"><a class="govuk-link" href="/other-cattle-herds">Change<span class="govuk-visually-hidden"> other cattle herds</span></a></dd>
+        </div>
+        <div class="govuk-summary-list__row">
+          <dt class="govuk-summary-list__key">What veterinary practice do you use for TB testing?</dt>
+          <dd class="govuk-summary-list__value">{{ veterinaryPractice }}</dd>
+          <dd class="govuk-summary-list__actions"><a class="govuk-link" href="/veterinary-practice">Change<span class="govuk-visually-hidden"> veterinary practice</span></a></dd>
+        </div>
+        <div class="govuk-summary-list__row">
+          <dt class="govuk-summary-list__key">What's the address of your veterinary practice?</dt>
+          <dd class="govuk-summary-list__value">{% if veterinaryPracticeAddress.buildingName %}{{ veterinaryPracticeAddress.buildingName }}<br>{% endif %}{{ veterinaryPracticeAddress.addressLine1 }}<br>{% if veterinaryPracticeAddress.addressLine2 %}{{ veterinaryPracticeAddress.addressLine2 }}<br>{% endif %}{{ veterinaryPracticeAddress.town }}{% if veterinaryPracticeAddress.county %}<br>{{ veterinaryPracticeAddress.county }}{% endif %}<br>{{ veterinaryPracticeAddress.postcode }}</dd>
+          <dd class="govuk-summary-list__actions"><a class="govuk-link" href="/veterinary-practice-address">Change<span class="govuk-visually-hidden"> veterinary practice address</span></a></dd>
+        </div>
+        <div class="govuk-summary-list__row">
+          <dt class="govuk-summary-list__key">What is the most effective time of the year for TB testing?</dt>
+          <dd class="govuk-summary-list__value">{{ tbTestingMonths | join(', ') }}</dd>
+          <dd class="govuk-summary-list__actions"><a class="govuk-link" href="/tb-testing-time-of-year">Change<span class="govuk-visually-hidden"> TB testing time</span></a></dd>
+        </div>
+        <div class="govuk-summary-list__row">
+          <dt class="govuk-summary-list__key">What reporting service will you use?</dt>
+          <dd class="govuk-summary-list__value">{{ cattleReportingService }}</dd>
+          <dd class="govuk-summary-list__actions"><a class="govuk-link" href="/cattle-reporting-service">Change<span class="govuk-visually-hidden"> cattle reporting service</span></a></dd>
+        </div>
+        {% endif %}
+      </dl>
+      {% endif %}
+
+      {% if securityAnswers.day %}
+      <h2 class="govuk-heading-m">Security</h2>
+      <dl class="govuk-summary-list">
+        <div class="govuk-summary-list__row">
+          <dt class="govuk-summary-list__key">Memorable date</dt>
+          <dd class="govuk-summary-list__value">{{ securityAnswers.day }} {{ securityAnswers.monthName }} {{ securityAnswers.year }}</dd>
+          <dd class="govuk-summary-list__actions"><a class="govuk-link" href="/security-for-account">Change<span class="govuk-visually-hidden"> memorable date</span></a></dd>
+        </div>
+        <div class="govuk-summary-list__row">
+          <dt class="govuk-summary-list__key">Memorable event</dt>
+          <dd class="govuk-summary-list__value">{{ securityAnswers.event }}</dd>
+          <dd class="govuk-summary-list__actions"><a class="govuk-link" href="/security-for-account">Change<span class="govuk-visually-hidden"> memorable event</span></a></dd>
+        </div>
+        <div class="govuk-summary-list__row">
+          <dt class="govuk-summary-list__key">Memorable town or city</dt>
+          <dd class="govuk-summary-list__value">{{ securityAnswers.town }}</dd>
+          <dd class="govuk-summary-list__actions"><a class="govuk-link" href="/security-for-account">Change<span class="govuk-visually-hidden"> memorable town or city</span></a></dd>
+        </div>
+      </dl>
+      {% endif %}
+
+      <h2 class="govuk-heading-m">Confirmation email (optional)</h2>
+      <p class="govuk-hint">Enter your email address to receive a confirmation email and a copy of your answers</p>
+      <div class="govuk-form-group{% if confirmationEmailError %} govuk-form-group--error{% endif %}">
+        {% if confirmationEmailError %}<p class="govuk-error-message"><span class="govuk-visually-hidden">Error:</span> {{ confirmationEmailError }}</p>{% endif %}
+        <label class="govuk-label govuk-visually-hidden" for="confirmation-email">Confirmation email address (optional)</label>
+        <input class="govuk-input{% if confirmationEmailError %} govuk-input--error{% endif %}" id="confirmation-email" name="confirmation-email" type="email" value="{{ confirmationEmail }}"{% if confirmationEmailError %} aria-invalid="true"{% endif %}>
+      </div>
+      <p class="govuk-body">By submitting this form:</p>
+      <ul class="govuk-list govuk-list--bullet">
+        <li>I confirm I've read and understood the guidance in this service and the <a class="govuk-link" href="https://www.gov.uk/guidance/apply-for-a-county-parish-holding-cph-number" target="_blank" rel="noopener noreferrer">Apply for a county parish holding (CPH) number (opens in new tab)</a> page</li>
+        <li>I declare the information I've given is correct to the best of my knowledge and belief</li>
+      </ul>
+      <button class="govuk-button" data-module="govuk-button" type="submit">Accept and submit</button>
+      {{ govukButton({ text: "Save and exit", href: "/", classes: "govuk-button--secondary" }) }}
+    </form>
+  </div>
+</div>
+{% endblock %}
