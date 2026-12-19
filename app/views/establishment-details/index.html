@@ -1,0 +1,42 @@
+{% extends "layouts/establishment-details.html" %}
+{% set pageName = "Register an establishment for keeping livestock" %}
+
+{# GOV.UK start page: no service name or sign out in the header #}
+{% block govukServiceNavigation %}{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <h1 class="govuk-heading-xl">Register an establishment for keeping livestock</h1>
+
+    <p class="govuk-body">Establishments must be registered to keep livestock, to comply with <a class="govuk-link" href="https://eur-lex.europa.eu/EN/legal-content/summary/the-eu-animal-health-law.html">the EU Animal Health Law</a>.</p>
+
+    <h2 class="govuk-heading-m">If you do not have a County Parish Holding number</h2>
+    <p class="govuk-body">You can register your establishment when you <a class="govuk-link" href="#">apply for a County Parish Holding (CPH) number</a> if you keep:</p>
+    <ul class="govuk-list govuk-list--bullet">
+      <li>cattle</li>
+      <li>sheep</li>
+      <li>goats</li>
+      <li>pigs</li>
+      <li>poultry</li>
+      <li>deer and other cervids</li>
+      <li>llamas, alpacas and other camelids</li>
+    </ul>
+
+    {{ govukInsetText({ text: "Establishments that keep deer, llamas, alpacas and other camelids must have a CPH number." }) }}
+
+    <p class="govuk-body">If you keep horses or other equines, use the <a class="govuk-link" href="#">Equine Establishment Registration</a> service.</p>
+
+    <h2 class="govuk-heading-m">If you already have a CPH number</h2>
+    <p class="govuk-body">We’ll ask you for additional information about the establishment and its facilities, including:</p>
+    <ul class="govuk-list govuk-list--bullet">
+      <li>the capacity in hectares</li>
+      <li>if the establishment is occupied continuously, seasonally or for events only</li>
+      <li>the type of the establishment</li>
+      <li>a description of facilities at the location</li>
+    </ul>
+
+    {{ govukButton({ text: "Start now", href: "/establishment-details/select-business", isStartButton: true }) }}
+  </div>
+</div>
+{% endblock %}

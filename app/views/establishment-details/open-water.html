@@ -1,0 +1,11 @@
+{% extends "layouts/establishment-details.html" %}
+{% set pageName = "Is there any open water at this location?" %}
+{% set backLink = "/establishment-details/badger-sets" %}
+{% set field = "openWater" %}
+{% set question = "Is there any open water at this location?" %}
+{% set helpTitle = "Help with this question" %}
+{% set helpText = "[Placeholder] Explain what counts as open water, for example ponds, lakes, rivers and streams." %}
+
+{% block content %}
+  {% include "establishment-details/includes/yes-no-question.html" %}
+{% endblock %}

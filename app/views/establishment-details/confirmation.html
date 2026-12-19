@@ -1,0 +1,38 @@
+{% extends "layouts/establishment-details.html" %}
+{% set pageName = "Establishment details updated" %}
+
+{% block content %}
+{% set location = data.locations | findBy("cph", data.lastUpdatedLocation) %}
+{% set business = data.businesses | findBy("id", data.business) %}
+{% set remaining = [] %}
+{% for l in data.locations %}
+  {% if l.cph not in data.updatedLocations %}{% set remaining = (remaining.push(l), remaining) %}{% endif %}
+{% endfor %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    {{ govukPanel({
+      titleText: "Establishment details updated",
+      html: (location.name or "Location") + "<br>CPH: <strong>" + (data.lastUpdatedLocation or "Not provided") + "</strong>"
+    }) }}
+
+    <p class="govuk-body">We have sent a confirmation email to name.surname@example.com.</p>
+
+    <h2 class="govuk-heading-m">What happens next</h2>
+    <p class="govuk-body">The details for this CPH number have been updated. You do not need to do anything else for this location.</p>
+
+    <h2 class="govuk-heading-m">Update other CPH numbers</h2>
+    {% if remaining | length %}
+      <p class="govuk-body">{{ business.name or "Your business" }} has other locations with a CPH number. You need to review and update the details for each one.</p>
+      <p class="govuk-body">Still to update:</p>
+      <ul class="govuk-list govuk-list--bullet">
+        {% for l in remaining %}<li>{{ l.name }} – CPH {{ l.cph }}</li>{% endfor %}
+      </ul>
+    {% else %}
+      <p class="govuk-body">You have updated all the locations for {{ business.name or "your business" }}. You can still update a location again if something has changed.</p>
+    {% endif %}
+
+    {{ govukButton({ text: "Update another location", href: "/establishment-details/update-another" }) }}
+  </div>
+</div>
+{% endblock %}

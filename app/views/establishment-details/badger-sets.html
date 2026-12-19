@@ -1,0 +1,11 @@
+{% extends "layouts/establishment-details.html" %}
+{% set pageName = "Are there any badger sets at this location?" %}
+{% set backLink = "/establishment-details/holiday-lets" %}
+{% set field = "badgerSets" %}
+{% set question = "Are there any badger sets at this location?" %}
+{% set helpTitle = "Help with badger sets" %}
+{% set helpText = "[Placeholder] Explain how to tell if there is a badger set at the location." %}
+
+{% block content %}
+  {% include "establishment-details/includes/yes-no-question.html" %}
+{% endblock %}

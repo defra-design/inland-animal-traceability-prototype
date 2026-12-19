@@ -1,0 +1,62 @@
+{% extends "layouts/establishment-details.html" %}
+{% set pageName = "Check your answers before updating your establishment details" %}
+{% set backLink = "/establishment-details/neighbouring-land" %}
+
+
+{% block content %}
+{% set business = data.businesses | findBy("id", data.business) %}
+{% set location = data.locations | findBy("cph", data.location) %}
+{% set change = "?change=true" %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <span class="govuk-caption-l">{{ location.name or "Location" }} – CPH {{ data.location | orNotProvided }}</span>
+    <h1 class="govuk-heading-l">Check your answers before updating your establishment details</h1>
+
+    <h2 class="govuk-heading-m">Location</h2>
+    {{ govukSummaryList({ rows: [
+      { key: { text: "Business" }, value: { text: business.name | orNotProvided }, actions: { items: [{ href: "/establishment-details/select-business" + change, text: "Change", visuallyHiddenText: "business" }] } },
+      { key: { text: "Location" }, value: { text: (location.name + ", " + location.address) if location.name else "Not provided" }, actions: { items: [{ href: "/establishment-details/select-location" + change, text: "Change", visuallyHiddenText: "location" }] } },
+      { key: { text: "CPH number" }, value: { text: data.location | orNotProvided }, actions: { items: [{ href: "/establishment-details/select-location" + change, text: "Change", visuallyHiddenText: "CPH number" }] } },
+      { key: { text: "Size of location area" }, value: { text: (data.size + " hectares") if data.size else "Not provided" }, actions: { items: [{ href: "/establishment-details/size" + change, text: "Change", visuallyHiddenText: "size of location area" }] } }
+    ] }) }}
+
+    <h2 class="govuk-heading-m">How the location is used</h2>
+    {{ govukSummaryList({ rows: [
+      { key: { text: "When the establishment is occupied" }, value: { text: data.occupancy | orNotProvided }, actions: { items: [{ href: "/establishment-details/occupancy" + change, text: "Change", visuallyHiddenText: "when the establishment is occupied" }] } },
+      { key: { text: "Main purpose of the business" }, value: { text: data.purpose | orNotProvided }, actions: { items: [{ href: "/establishment-details/purpose" + change, text: "Change", visuallyHiddenText: "main purpose of the business" }] } },
+      { key: { text: "Number of fields" }, value: { text: data.fields | orNotProvided }, actions: { items: [{ href: "/establishment-details/fields" + change, text: "Change", visuallyHiddenText: "number of fields" }] } },
+      { key: { text: "Livestock housing facilities or shelters" }, value: { text: data.housing | orNotProvided }, actions: { items: [{ href: "/establishment-details/housing" + change, text: "Change", visuallyHiddenText: "number of livestock housing facilities or shelters" }] } }
+    ] }) }}
+
+    <h2 class="govuk-heading-m">Facilities and surroundings</h2>
+    {% set facilities = [
+      ["Slaughterhouse facilities", "slaughterhouse", "slaughterhouse"],
+      ["Milking parlour", "milkingParlour", "milking-parlour"],
+      ["Isolation facility", "isolationFacility", "isolation-facility"],
+      ["Farm shop", "farmShop", "farm-shop"],
+      ["Holiday lets", "holidayLets", "holiday-lets"],
+      ["Badger sets", "badgerSets", "badger-sets"],
+      ["Open water", "openWater", "open-water"],
+      ["Public access", "publicAccess", "public-access"],
+      ["Livestock kept on neighbouring land", "neighbouringLand", "neighbouring-land"]
+    ] %}
+    {% set facilityRows = [] %}
+    {% for f in facilities %}
+      {% set facilityRows = (facilityRows.push({
+        key: { text: f[0] },
+        value: { text: data[f[1]] | orNotProvided },
+        actions: { items: [{ href: "/establishment-details/" + f[2] + change, text: "Change", visuallyHiddenText: f[0] | lower }] }
+      }), facilityRows) %}
+    {% endfor %}
+    {{ govukSummaryList({ rows: facilityRows }) }}
+
+    <h2 class="govuk-heading-m">Now update your details</h2>
+    <p class="govuk-body">By updating these details you are confirming that, to the best of your knowledge, the information you have provided is correct.</p>
+
+    <form method="post" novalidate>
+      {{ govukButton({ text: "Confirm" }) }}
+    </form>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,11 @@
+{% extends "layouts/establishment-details.html" %}
+{% set pageName = "Are there any holiday lets at this location?" %}
+{% set backLink = "/establishment-details/farm-shop" %}
+{% set field = "holidayLets" %}
+{% set question = "Are there any holiday lets at this location?" %}
+{% set helpTitle = "Help with holiday lets" %}
+{% set helpText = "[Placeholder] Explain what counts as a holiday let, for example cottages, glamping pods or campsites on the land." %}
+
+{% block content %}
+  {% include "establishment-details/includes/yes-no-question.html" %}
+{% endblock %}

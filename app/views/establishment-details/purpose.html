@@ -1,0 +1,35 @@
+{% extends "layouts/establishment-details.html" %}
+{% set pageName = "What is this establishment used for?" %}
+{% set backLink = "/establishment-details/occupancy" %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <form method="post" novalidate>
+      {{ govukRadios({
+        name: "purpose",
+        fieldset: { legend: { text: "What is this establishment used for?", isPageHeading: true, classes: "govuk-fieldset__legend--l" } },
+        items: [
+          { value: "ABP establishment, plant or operator", text: "ABP establishment, plant or operator", checked: data.purpose == "ABP establishment, plant or operator" },
+          { value: "Animal breeding", text: "Animal breeding", checked: data.purpose == "Animal breeding" },
+          { value: "Animal rearing", text: "Animal rearing", checked: data.purpose == "Animal rearing" },
+          { value: "Animal finishing", text: "Animal finishing", checked: data.purpose == "Animal finishing" },
+          { value: "Animal gatherings", text: "Animal gatherings", checked: data.purpose == "Animal gatherings" },
+          { value: "Facilities under disease control legislation", text: "Facilities under disease control legislation", checked: data.purpose == "Facilities under disease control legislation" },
+          { value: "Feed mill", text: "Feed mill", checked: data.purpose == "Feed mill" },
+          { value: "Haulage", text: "Haulage", checked: data.purpose == "Haulage" },
+          { value: "Internal catering waste", text: "Internal catering waste", checked: data.purpose == "Internal catering waste" },
+          { value: "Laboratory", text: "Laboratory", checked: data.purpose == "Laboratory" },
+          { value: "Other live animal facility", text: "Other live animal facility", checked: data.purpose == "Other live animal facility" },
+          { value: "Points of entry to and exit from GB", text: "Points of entry to and exit from GB", checked: data.purpose == "Points of entry to and exit from GB" },
+          { value: "PRIMO (Pigs, Records, Identification and Movement Order) approval", text: "PRIMO (Pigs, Records, Identification and Movement Order) approval", checked: data.purpose == "PRIMO (Pigs, Records, Identification and Movement Order) approval" },
+          { value: "Slaughterhouse", text: "Slaughterhouse", checked: data.purpose == "Slaughterhouse" },
+          { value: "TB (Tuberculosis) premises", text: "TB (Tuberculosis) premises", checked: data.purpose == "TB (Tuberculosis) premises" },
+          { value: "Veterinary", text: "Veterinary", checked: data.purpose == "Veterinary" }
+        ]
+      }) }}
+      {{ govukButton({ text: "Continue" }) }}
+    </form>
+  </div>
+</div>
+{% endblock %}

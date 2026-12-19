@@ -1,0 +1,31 @@
+{% extends "layouts/establishment-details.html" %}
+{% set pageName = "Where will the livestock be kept?" %}
+{% set backLink = "/establishment-details/neighbouring-land" %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <form method="post" novalidate>
+      {% call govukFieldset({
+        legend: { text: "Where will the livestock be kept?", isPageHeading: true, classes: "govuk-fieldset__legend--l" }
+      }) %}
+        {{ govukInput({
+          label: { text: "Latitude" },
+          hint: { text: "For example, 50.795519" },
+          id: "latitude", name: "latitude", value: data.latitude,
+          inputmode: "decimal", spellcheck: false,
+          classes: "govuk-input--width-10"
+        }) }}
+        {{ govukInput({
+          label: { text: "Longitude" },
+          hint: { text: "For example, -1.0605194" },
+          id: "longitude", name: "longitude", value: data.longitude,
+          inputmode: "decimal", spellcheck: false,
+          classes: "govuk-input--width-10"
+        }) }}
+      {% endcall %}
+      {{ govukButton({ text: "Continue" }) }}
+    </form>
+  </div>
+</div>
+{% endblock %}

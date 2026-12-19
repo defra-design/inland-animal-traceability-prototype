@@ -1,0 +1,31 @@
+{#
+  Shared yes/no question page.
+  Set before including: field, question, pageName, backLink, helpTitle (optional), helpText (optional)
+#}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <form method="post" novalidate>
+      {{ govukRadios({
+        name: field,
+        classes: "govuk-radios--inline",
+        fieldset: {
+          legend: {
+            text: question,
+            isPageHeading: true,
+            classes: "govuk-fieldset__legend--l"
+          }
+        },
+        items: [
+          { value: "Yes", text: "Yes", checked: data[field] == "Yes" },
+          { value: "No", text: "No", checked: data[field] == "No" }
+        ]
+      }) }}
+
+      {% if helpTitle %}
+        {{ govukDetails({ summaryText: helpTitle, text: helpText }) }}
+      {% endif %}
+
+      {{ govukButton({ text: "Continue" }) }}
+    </form>
+  </div>
+</div>

@@ -1,0 +1,26 @@
+{% extends "layouts/establishment-details.html" %}
+{% set pageName = "When is the establishment occupied?" %}
+{% set backLink = "/establishment-details/size" %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <form method="post" novalidate>
+      {{ govukRadios({
+        name: "occupancy",
+        fieldset: { legend: { text: "When is the establishment occupied?", isPageHeading: true, classes: "govuk-fieldset__legend--l" } },
+        items: [
+          { value: "Continuously", text: "Continuously", checked: data.occupancy == "Continuously" },
+          { value: "Seasonally", text: "Seasonally", checked: data.occupancy == "Seasonally" },
+          { value: "For events", text: "For events", checked: data.occupancy == "For events" }
+        ]
+      }) }}
+      {{ govukDetails({
+        summaryText: "Help with occupancy types",
+        text: "[Placeholder] Explain each occupancy type, for example: continuously means livestock are kept at the location all year; seasonally means only at certain times of year; for events means only for shows, markets or sales."
+      }) }}
+      {{ govukButton({ text: "Continue" }) }}
+    </form>
+  </div>
+</div>
+{% endblock %}
