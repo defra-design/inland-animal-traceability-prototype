@@ -1,0 +1,38 @@
+{% extends "porcine-supply-chains-registration/layouts/main.html" %}
+{% from "govuk/components/button/macro.njk" import govukButton %}
+
+{% set pageName="Apply for approval of a pig supply chain" %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <h1 class="govuk-heading-xl">Apply for approval of a pig supply chain</h1>
+
+    <p class="govuk-body">Use this service to seek approval for a supply chain between holdings that keep pigs.</p>
+    <p class="govuk-body">A supply chain tells us which holdings are part of the same supply chain and how pigs move between them.</p>
+
+    <h2 class="govuk-heading-m">Who can apply</h2>
+    <p class="govuk-body">You can register a pig supply chain if you're responsible for the supply chain and have permission to provide information about the holdings that are part of it.</p>
+    <p class="govuk-body">The holdings must already be registered and have a county parish holding (CPH) number.</p>
+
+    <h2 class="govuk-heading-m">Benefits of applying for approval of a supply chain</h2>
+    <p class="govuk-body">You can register a recognised pig supply chain so that movements of pigs between holdings in the supply chain can be identified and the correct movement rules applied.</p>
+    <p class="govuk-body">Pigs are normally required to be individually identified by the time they reach 9 months of age, or earlier if they leave their establishment of birth before then. Article 53 of Commission Delegated Regulation (EU) 2019/2035 allows a derogation from the standard identification requirements for movements within an approved supply chain, provided full traceability is maintained.</p>
+
+    <h2 class="govuk-heading-m">Before you start</h2>
+    <p class="govuk-body">You'll need:</p>
+    <ul class="govuk-list govuk-list--bullet">
+      <li>the CPH number for each holding in the supply chain</li>
+      <li>contact details of the holding operators</li>
+      <li>details of how pigs move between the holdings</li>
+      <li>your contact details</li>
+    </ul>
+
+    <p class="govuk-body">The same holding can be part of more than one registered pig supply chain.</p>
+    <p class="govuk-body">When you register a supply chain, we'll give it a unique reference number.</p>
+    <p class="govuk-body">Other holding operators in the supply chain may be told that their holding has been included.</p>
+
+    {{ govukButton({ text: "Start now", href: "/are-you-responsible", isStartButton: true }) }}
+  </div>
+</div>
+{% endblock %}

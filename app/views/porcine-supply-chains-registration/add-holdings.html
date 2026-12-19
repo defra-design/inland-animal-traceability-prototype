@@ -1,0 +1,31 @@
+{% extends "porcine-supply-chains-registration/layouts/main.html" %}
+{% from "govuk/components/back-link/macro.njk" import govukBackLink %}
+{% from "govuk/components/button/macro.njk" import govukButton %}
+
+{% set pageName="Add holdings to this supply chain" %}
+{% set showUserNavigation = true %}
+
+{% block beforeContent %}
+  {{ super() }}
+  {{ govukBackLink({ text: "Back", href: "/contact-details" }) }}
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <h1 class="govuk-heading-xl">Add holdings to this supply chain</h1>
+
+    <p class="govuk-body">You’ll need to add the holdings that are part of the supply chain.</p>
+    <p class="govuk-body">For each holding, we’ll ask you for:</p>
+    <ul class="govuk-list govuk-list--bullet">
+      <li>its CPH number</li>
+      <li>what the holding is used for</li>
+      <li>whether pigs arrive at or leave the holding as part of the supply chain</li>
+    </ul>
+    <p class="govuk-body">You can add more holdings after you submit your application.</p>
+
+    {{ govukButton({ text: "Continue", href: "/cph-number" }) }}
+    {{ govukButton({ text: "Save and exit", href: "/", classes: "govuk-button--secondary" }) }}
+  </div>
+</div>
+{% endblock %}

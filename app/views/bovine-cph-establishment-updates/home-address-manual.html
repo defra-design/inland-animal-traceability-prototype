@@ -1,0 +1,49 @@
+{% extends "bovine-cph-establishment-updates/layouts/main.html" %}
+{% from "govuk/components/button/macro.njk" import govukButton %}
+{% set pageName="Enter your home address manually" %}
+{% set serviceName="Apply for a county parish holding (CPH) number" %}
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    {% if error %}
+    <div class="govuk-error-summary" aria-labelledby="error-summary-title" role="alert" tabindex="-1">
+      <h2 class="govuk-error-summary__title" id="error-summary-title">There is a problem</h2>
+      <div class="govuk-error-summary__body">
+        <ul class="govuk-list govuk-error-summary__list">
+          <li><a href="#address-line-1">{{ error }}</a></li>
+        </ul>
+      </div>
+    </div>
+    {% endif %}
+
+    <a href="/home-address" class="govuk-back-link">Back</a>
+    <h1 class="govuk-heading-xl">Enter your home address manually</h1>
+    <p class="govuk-body">Address lookup is not connected in this prototype. Enter your address below.</p>
+    <form method="post" action="/home-address/manual">
+      <div class="govuk-form-group{% if error %} govuk-form-group--error{% endif %}">
+        <label class="govuk-label" for="address-line-1">Address line 1</label>
+        {% if error %}<p class="govuk-error-message"><span class="govuk-visually-hidden">Error:</span> {{ error }}</p>{% endif %}
+        <input class="govuk-input govuk-!-width-two-thirds" id="address-line-1" name="address-line-1" type="text" autocomplete="address-line1" value="{{ homeAddress.addressLine1 }}">
+      </div>
+      <div class="govuk-form-group">
+        <label class="govuk-label" for="address-line-2">Address line 2 (optional)</label>
+        <input class="govuk-input govuk-!-width-two-thirds" id="address-line-2" name="address-line-2" type="text" autocomplete="address-line2" value="{{ homeAddress.addressLine2 }}">
+      </div>
+      <div class="govuk-form-group">
+        <label class="govuk-label" for="town-or-city">Town or city</label>
+        <input class="govuk-input govuk-!-width-one-half" id="town-or-city" name="town-or-city" type="text" autocomplete="address-level2" value="{{ homeAddress.town }}">
+      </div>
+      <div class="govuk-form-group">
+        <label class="govuk-label" for="county">County (optional)</label>
+        <input class="govuk-input govuk-!-width-one-half" id="county" name="county" type="text" autocomplete="address-level1" value="{{ homeAddress.county }}">
+      </div>
+      <div class="govuk-form-group">
+        <label class="govuk-label" for="postcode">Postcode</label>
+        <input class="govuk-input govuk-input--width-10" id="postcode" name="postcode" type="text" autocomplete="postal-code" value="{{ homeAddress.postcode }}">
+      </div>
+      <button class="govuk-button" data-module="govuk-button" type="submit">Continue</button>
+      {{ govukButton({ text: "Save and exit", href: "/", classes: "govuk-button--secondary" }) }}
+    </form>
+  </div>
+</div>
+{% endblock %}

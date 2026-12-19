@@ -1,0 +1,53 @@
+{% extends "bovine-cph-establishment-updates/layouts/main.html" %}
+{% from "govuk/components/button/macro.njk" import govukButton %}
+{% set pageName="Contact details of the second contact" %}
+{% set serviceName="Apply for a county parish holding (CPH) number" %}
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    {% if error %}
+    <div class="govuk-error-summary" aria-labelledby="error-summary-title" role="alert" tabindex="-1">
+      <h2 class="govuk-error-summary__title" id="error-summary-title">There is a problem</h2>
+      <div class="govuk-error-summary__body">
+        <ul class="govuk-list govuk-error-summary__list">
+          <li><a href="#first-name">{{ error }}</a></li>
+        </ul>
+      </div>
+    </div>
+    {% endif %}
+
+    <a href="/second-contact" class="govuk-back-link">Back</a>
+    <h1 class="govuk-heading-xl">Contact details of the second contact</h1>
+    <form method="post" action="/second-contact-details">
+      <div class="govuk-form-group">
+        <label class="govuk-label govuk-label--m" for="title">Title (optional)</label>
+        <input class="govuk-input govuk-input--width-10" id="title" name="title" type="text" autocomplete="honorific-prefix" value="{{ contact.title }}">
+      </div>
+      <div class="govuk-form-group{% if error %} govuk-form-group--error{% endif %}">
+        <label class="govuk-label govuk-label--m" for="first-name">First name of second contact</label>
+        {% if error %}<p class="govuk-error-message"><span class="govuk-visually-hidden">Error:</span> {{ error }}</p>{% endif %}
+        <input class="govuk-input govuk-!-width-two-thirds" id="first-name" name="first-name" type="text" autocomplete="given-name" value="{{ contact.firstName }}">
+      </div>
+      <div class="govuk-form-group">
+        <label class="govuk-label govuk-label--m" for="middle-name">Middle name of second contact (optional)</label>
+        <input class="govuk-input govuk-!-width-two-thirds" id="middle-name" name="middle-name" type="text" autocomplete="additional-name" value="{{ contact.middleName }}">
+      </div>
+      <div class="govuk-form-group{% if error %} govuk-form-group--error{% endif %}">
+        <label class="govuk-label govuk-label--m" for="last-name">Last name of second contact</label>
+        <input class="govuk-input govuk-!-width-two-thirds" id="last-name" name="last-name" type="text" autocomplete="family-name" value="{{ contact.lastName }}">
+      </div>
+      <div class="govuk-form-group{% if error %} govuk-form-group--error{% endif %}">
+        <label class="govuk-label govuk-label--m" for="phone-number">Phone number of second contact</label>
+        <input class="govuk-input govuk-!-width-two-thirds" id="phone-number" name="phone-number" type="tel" autocomplete="tel" value="{{ contact.phoneNumber }}">
+      </div>
+      <div class="govuk-form-group{% if error %} govuk-form-group--error{% endif %}">
+        <label class="govuk-label govuk-label--m" for="email-address">Email address of second contact</label>
+        <div class="govuk-hint">The email address of the second contact must be different from the main contact</div>
+        <input class="govuk-input govuk-!-width-two-thirds" id="email-address" name="email-address" type="email" autocomplete="email" value="{{ contact.emailAddress }}">
+      </div>
+      <button class="govuk-button" data-module="govuk-button" type="submit">Continue</button>
+      {{ govukButton({ text: "Save and exit", href: "/", classes: "govuk-button--secondary" }) }}
+    </form>
+  </div>
+</div>
+{% endblock %}

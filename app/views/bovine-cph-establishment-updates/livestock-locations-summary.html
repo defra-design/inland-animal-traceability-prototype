@@ -1,0 +1,26 @@
+{% extends "bovine-cph-establishment-updates/layouts/main.html" %}
+{% from "govuk/components/button/macro.njk" import govukButton %}
+{% set pageName="You have added locations" %}
+{% set serviceName="Apply for a county parish holding (CPH) number" %}
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <a href="/livestock-location?index={{ locations.length - 1 }}" class="govuk-back-link">Back</a>
+    <h1 class="govuk-heading-xl">You have added {{ locations.length }} answer{% if locations.length != 1 %}s{% endif %}</h1>
+    <dl class="govuk-summary-list">
+      {% for location in locations %}
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">Location {{ loop.index }}</dt>
+        <dd class="govuk-summary-list__value">Easting: {{ location.easting }}<br>Northing: {{ location.northing }}<br>Latitude: {{ location.latitude }}<br>Longitude: {{ location.longitude }}</dd>
+        <dd class="govuk-summary-list__actions"><a class="govuk-link" href="/livestock-location?index={{ loop.index0 }}">Change<span class="govuk-visually-hidden"> location {{ loop.index }}</span></a></dd>
+      </div>
+      {% endfor %}
+    </dl>
+    <div class="govuk-button-group">
+      <a href="/location-size" role="button" draggable="false" class="govuk-button" data-module="govuk-button">Continue</a>
+      {{ govukButton({ text: "Add another", href: "/livestock-location?new=1", classes: "govuk-button--secondary" }) }}
+      {{ govukButton({ text: "Save and exit", href: "/", classes: "govuk-button--secondary" }) }}
+    </div>
+  </div>
+</div>
+{% endblock %}

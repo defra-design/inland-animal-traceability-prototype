@@ -1,0 +1,19 @@
+{% extends "livestock-trader-registration/layouts/main.html" %}
+{% set pageName="Review your details" %}
+{% set serviceName="Register as a livestock trader" %}
+{% block content %}
+<div class="govuk-grid-row"><div class="govuk-grid-column-two-thirds">
+  <h1 class="govuk-heading-xl">Review your details</h1>
+  <dl class="govuk-summary-list">
+    <div class="govuk-summary-list__row"><dt class="govuk-summary-list__key">Registration type</dt><dd class="govuk-summary-list__value">{{ registration.type | capitalize }}</dd><dd class="govuk-summary-list__actions"><a class="govuk-link" href="/livestock-trader/type">Change<span class="govuk-visually-hidden"> registration type</span></a></dd></div>
+    <div class="govuk-summary-list__row"><dt class="govuk-summary-list__key">Contact details</dt><dd class="govuk-summary-list__value">{{ registration.contact.fullName }}<br>{{ registration.contact.phoneNumber }}<br>{{ registration.contact.emailAddress }}</dd><dd class="govuk-summary-list__actions"><a class="govuk-link" href="/livestock-trader/contact-details">Change<span class="govuk-visually-hidden"> contact details</span></a></dd></div>
+    <div class="govuk-summary-list__row"><dt class="govuk-summary-list__key">Address</dt><dd class="govuk-summary-list__value">{{ registration.address.line1 }}<br>{% if registration.address.line2 %}{{ registration.address.line2 }}<br>{% endif %}{{ registration.address.town }}<br>{{ registration.address.postcode }}</dd><dd class="govuk-summary-list__actions"><a class="govuk-link" href="/livestock-trader/address">Change<span class="govuk-visually-hidden"> address</span></a></dd></div>
+    {% if registration.type == 'business' %}
+    <div class="govuk-summary-list__row"><dt class="govuk-summary-list__key">Business name</dt><dd class="govuk-summary-list__value">{{ registration.business.name }}</dd><dd class="govuk-summary-list__actions"><a class="govuk-link" href="/livestock-trader/business-details">Change<span class="govuk-visually-hidden"> business name</span></a></dd></div>
+    <div class="govuk-summary-list__row"><dt class="govuk-summary-list__key">Business address</dt><dd class="govuk-summary-list__value">{{ registration.businessAddress.line1 }}<br>{% if registration.businessAddress.line2 %}{{ registration.businessAddress.line2 }}<br>{% endif %}{{ registration.businessAddress.town }}<br>{{ registration.businessAddress.postcode }}</dd><dd class="govuk-summary-list__actions"><a class="govuk-link" href="/livestock-trader/business-address">Change<span class="govuk-visually-hidden"> business address</span></a></dd></div>
+    {% endif %}
+    <div class="govuk-summary-list__row"><dt class="govuk-summary-list__key">Livestock</dt><dd class="govuk-summary-list__value">{% for species in registration.species %}{{ species }}{% if not loop.last %}<br>{% endif %}{% endfor %}</dd><dd class="govuk-summary-list__actions"><a class="govuk-link" href="/livestock-trader/livestock">Change<span class="govuk-visually-hidden"> livestock</span></a></dd></div>
+  </dl>
+  <form method="post" action="/livestock-trader/review"><button class="govuk-button" data-module="govuk-button" type="submit">Submit</button></form>
+</div></div>
+{% endblock %}

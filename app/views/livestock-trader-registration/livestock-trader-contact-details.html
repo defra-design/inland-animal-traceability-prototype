@@ -1,0 +1,15 @@
+{% extends "livestock-trader-registration/layouts/main.html" %}
+{% set pageName="What are your contact details?" %}
+{% set serviceName="Register as a livestock trader" %}
+{% block content %}
+<div class="govuk-grid-row"><div class="govuk-grid-column-two-thirds">
+  <a href="/livestock-trader" class="govuk-back-link">Back</a>
+  <form method="post" action="/livestock-trader/contact-details">
+    <h1 class="govuk-heading-xl">What are your contact details?</h1>
+    <div class="govuk-form-group"><label class="govuk-label" for="full-name">Full name</label><input class="govuk-input govuk-!-width-two-thirds" id="full-name" name="full-name" type="text" autocomplete="name" value="{{ registration.contact.fullName }}"></div>
+    <div class="govuk-form-group"><label class="govuk-label" for="phone-number">Telephone number</label><input class="govuk-input govuk-!-width-two-thirds" id="phone-number" name="phone-number" type="tel" autocomplete="tel" value="{{ registration.contact.phoneNumber }}"></div>
+    <div class="govuk-form-group"><label class="govuk-label" for="email-address">Email address</label><input class="govuk-input govuk-!-width-two-thirds" id="email-address" name="email-address" type="email" autocomplete="email" value="{{ registration.contact.emailAddress }}"></div>
+    <button class="govuk-button" data-module="govuk-button" type="submit">Continue</button>
+  </form>
+</div></div>
+{% endblock %}

@@ -1,0 +1,53 @@
+{% from "govuk/components/summary-list/macro.njk" import govukSummaryList %}
+
+{% for holding in holdings %}
+  {% set changeUrl = "/holdings/" + loop.index0 + "/change/" %}
+  {% set changeQuery = "?returnTo=check-answers" if isFinalReview else "" %}
+  {% set holdingContact = contactDetails if holding.sameContactDetails == "yes" else holding.holdingContactDetails %}
+  {% set contactHtml %}
+    {{ holdingContact.fullName }}<br>
+    {{ holdingContact.telephoneNumber }}<br>
+    {{ holdingContact.emailAddress }}
+  {% endset %}
+  {% set usesHtml %}
+    {% for use in holding.holdingUses %}
+      {{ use | capitalize }}{% if not loop.last %}<br>{% endif %}
+    {% endfor %}
+  {% endset %}
+  {% set movementsHtml %}
+    {% for movement in holding.pigMovements %}
+      {{ "Pigs arrive at this holding" if movement == "arrive" else "Pigs leave this holding" }}{% if not loop.last %}<br>{% endif %}
+    {% endfor %}
+  {% endset %}
+
+  {{ govukSummaryList({
+    card: { title: { text: "Holding " + loop.index } },
+    rows: [
+      {
+        key: { text: "CPH number" },
+        value: { text: holding.cphNumber },
+        actions: { items: [{ text: "Change", href: changeUrl + "cph-number" + changeQuery, visuallyHiddenText: "CPH number" }] } if not readOnly
+      },
+      {
+        key: { text: "Location" },
+        value: { text: holding.location.displayText },
+        actions: { items: [{ text: "Change", href: changeUrl + "confirm-location" + changeQuery, visuallyHiddenText: "location" }] } if not readOnly
+      },
+      {
+        key: { text: "Contact details" },
+        value: { html: contactHtml },
+        actions: { items: [{ text: "Change", href: changeUrl + "same-contact-details" + changeQuery, visuallyHiddenText: "contact details" }] } if not readOnly
+      },
+      {
+        key: { text: "Used for" },
+        value: { html: usesHtml },
+        actions: { items: [{ text: "Change", href: changeUrl + "holding-use" + changeQuery, visuallyHiddenText: "holding use" }] } if not readOnly
+      },
+      {
+        key: { text: "Pig movements" },
+        value: { html: movementsHtml },
+        actions: { items: [{ text: "Change", href: changeUrl + "pig-movements" + changeQuery, visuallyHiddenText: "pig movements" }] } if not readOnly
+      }
+    ]
+  }) }}
+{% endfor %}

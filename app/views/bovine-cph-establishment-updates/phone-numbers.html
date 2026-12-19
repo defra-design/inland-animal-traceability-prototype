@@ -1,0 +1,38 @@
+{% extends "bovine-cph-establishment-updates/layouts/main.html" %}
+{% from "govuk/components/button/macro.njk" import govukButton %}
+{% set pageName="Phone numbers" %}
+{% set serviceName="Apply for a county parish holding (CPH) number" %}
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    {% if error %}
+    <div class="govuk-error-summary" aria-labelledby="error-summary-title" role="alert" tabindex="-1">
+      <h2 class="govuk-error-summary__title" id="error-summary-title">There is a problem</h2>
+      <div class="govuk-error-summary__body">
+        <ul class="govuk-list govuk-error-summary__list">
+          <li><a href="#main-phone-number">{{ error }}</a></li>
+        </ul>
+      </div>
+    </div>
+    {% endif %}
+
+    <a href="/applicant-name" class="govuk-back-link">Back</a>
+    <h1 class="govuk-heading-xl">Phone numbers</h1>
+    <p class="govuk-body">We may need to call you if we have a question about your application. If we call you, the caller ID will show as 03000 200 301 on your phone. Your application could be delayed if you do not answer or call back.</p>
+
+    <form method="post" action="/phone-numbers">
+      <div class="govuk-form-group{% if error %} govuk-form-group--error{% endif %}">
+        <label class="govuk-label govuk-label--m" for="main-phone-number">What's your main phone number?</label>
+        {% if error %}<p class="govuk-error-message"><span class="govuk-visually-hidden">Error:</span> {{ error }}</p>{% endif %}
+        <input class="govuk-input govuk-!-width-two-thirds" id="main-phone-number" name="main-phone-number" type="tel" autocomplete="tel" value="{{ phoneNumbers.main }}">
+      </div>
+      <div class="govuk-form-group">
+        <label class="govuk-label govuk-label--m" for="second-phone-number">What's your second phone number? (optional)</label>
+        <input class="govuk-input govuk-!-width-two-thirds" id="second-phone-number" name="second-phone-number" type="tel" autocomplete="tel" value="{{ phoneNumbers.second }}">
+      </div>
+      <button class="govuk-button" data-module="govuk-button" type="submit">Continue</button>
+      {{ govukButton({ text: "Save and exit", href: "/", classes: "govuk-button--secondary" }) }}
+    </form>
+  </div>
+</div>
+{% endblock %}

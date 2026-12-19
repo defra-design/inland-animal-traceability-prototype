@@ -1,0 +1,18 @@
+{% extends "livestock-trader-registration/layouts/main.html" %}
+{% set pageName="What is your address?" %}
+{% set serviceName="Register as a livestock trader" %}
+{% block content %}
+<div class="govuk-grid-row"><div class="govuk-grid-column-two-thirds">
+  <a href="/livestock-trader/contact-details" class="govuk-back-link">Back</a>
+  <form method="post" action="/livestock-trader/address">
+    <h1 class="govuk-heading-xl">What is your address?</h1>
+    <p class="govuk-body">This address will be stored in your registration as a livestock trader.</p>
+    <div class="govuk-form-group"><label class="govuk-label" for="address-line-1">Address line 1</label><input class="govuk-input govuk-!-width-two-thirds" id="address-line-1" name="address-line-1" type="text" autocomplete="address-line1" value="{{ registration.address.line1 }}"></div>
+    <div class="govuk-form-group"><label class="govuk-label" for="address-line-2">Address line 2 (optional)</label><input class="govuk-input govuk-!-width-two-thirds" id="address-line-2" name="address-line-2" type="text" autocomplete="address-line2" value="{{ registration.address.line2 }}"></div>
+    <div class="govuk-form-group"><label class="govuk-label" for="town-or-city">Town or city</label><input class="govuk-input govuk-!-width-one-half" id="town-or-city" name="town-or-city" type="text" autocomplete="address-level2" value="{{ registration.address.town }}"></div>
+    <div class="govuk-form-group"><label class="govuk-label" for="county">County (optional)</label><input class="govuk-input govuk-!-width-one-half" id="county" name="county" type="text" autocomplete="address-level1" value="{{ registration.address.county }}"></div>
+    <div class="govuk-form-group"><label class="govuk-label" for="postcode">Postcode</label><input class="govuk-input govuk-input--width-10" id="postcode" name="postcode" type="text" autocomplete="postal-code" value="{{ registration.address.postcode }}"></div>
+    <button class="govuk-button" data-module="govuk-button" type="submit">Continue</button>
+  </form>
+</div></div>
+{% endblock %}

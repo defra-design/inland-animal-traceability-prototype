@@ -1,0 +1,66 @@
+{% extends "porcine-supply-chains-registration/layouts/main.html" %}
+{% from "govuk/components/back-link/macro.njk" import govukBackLink %}
+{% from "govuk/components/button/macro.njk" import govukButton %}
+{% from "govuk/components/error-summary/macro.njk" import govukErrorSummary %}
+{% from "govuk/components/input/macro.njk" import govukInput %}
+
+{% set pageName="Contact details for this holding" %}
+{% set showUserNavigation = true %}
+
+{% block beforeContent %}
+  {{ super() }}
+  {{ govukBackLink({ text: "Back", href: "/same-contact-details" }) }}
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    {% if errorList.length %}
+      {{ govukErrorSummary({
+        titleText: "There is a problem",
+        errorList: errorList
+      }) }}
+    {% endif %}
+    <span class="govuk-caption-m">Add a holding to this supply chain</span>
+    <h1 class="govuk-heading-xl">Contact details for this holding</h1>
+
+    <form method="post" action="/holding-contact-details">
+      {{ govukInput({
+        id: "holding-full-name",
+        name: "holdingFullName",
+        type: "text",
+        autocomplete: "name",
+        classes: "govuk-input--width-20",
+        label: { text: "Full name" },
+        value: contactDetails.fullName,
+        errorMessage: { text: errors.fullName } if errors.fullName
+      }) }}
+
+      {{ govukInput({
+        id: "holding-telephone-number",
+        name: "holdingTelephoneNumber",
+        type: "tel",
+        autocomplete: "tel",
+        classes: "govuk-input--width-20",
+        label: { text: "Telephone number" },
+        value: contactDetails.telephoneNumber,
+        errorMessage: { text: errors.telephoneNumber } if errors.telephoneNumber
+      }) }}
+
+      {{ govukInput({
+        id: "holding-email-address",
+        name: "holdingEmailAddress",
+        type: "email",
+        autocomplete: "email",
+        classes: "govuk-input--width-20",
+        label: { text: "Email address" },
+        value: contactDetails.emailAddress,
+        errorMessage: { text: errors.emailAddress } if errors.emailAddress
+      }) }}
+
+      {{ govukButton({ text: "Continue" }) }}
+      {{ govukButton({ text: "Save and exit", href: "/", classes: "govuk-button--secondary" }) }}
+    </form>
+  </div>
+</div>
+{% endblock %}

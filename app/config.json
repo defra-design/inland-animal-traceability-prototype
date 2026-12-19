@@ -1,4 +1,9 @@
 {
   "serviceName": "Inland animal traceability",
-  "useServiceNavigation": true
+  "useServiceNavigation": true,
+  "plugins": {
+    "govuk-frontend": {
+      "rebrand": true
+    }
+  }
 }

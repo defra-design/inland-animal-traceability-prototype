@@ -1,0 +1,50 @@
+{% extends "porcine-supply-chains-registration/layouts/main.html" %}
+{% from "govuk/components/back-link/macro.njk" import govukBackLink %}
+{% from "govuk/components/button/macro.njk" import govukButton %}
+{% from "govuk/components/checkboxes/macro.njk" import govukCheckboxes %}
+{% from "govuk/components/error-summary/macro.njk" import govukErrorSummary %}
+
+{% set pageName="How do pigs move through this holding?" %}
+{% set showUserNavigation = true %}
+
+{% block beforeContent %}
+  {{ super() }}
+  {{ govukBackLink({ text: "Back", href: "/holding-use" }) }}
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    {% if error %}
+      {{ govukErrorSummary({
+        titleText: "There is a problem",
+        errorList: [{ text: error, href: "#pigMovements" }]
+      }) }}
+    {% endif %}
+    <span class="govuk-caption-m">Add a holding to this supply chain</span>
+    <h1 class="govuk-heading-xl">How do pigs move through this holding?</h1>
+
+    <form method="post" action="/pig-movements">
+      {{ govukCheckboxes({
+        name: "pigMovements",
+        values: selectedMovements,
+        errorMessage: { text: error } if error,
+        hint: { text: "Select all that apply" },
+        fieldset: {
+          legend: {
+            text: "How do pigs move through this holding?",
+            classes: "govuk-visually-hidden"
+          }
+        },
+        items: [
+          { value: "arrive", text: "Pigs arrive at this holding" },
+          { value: "leave", text: "Pigs leave this holding" }
+        ]
+      }) }}
+
+      {{ govukButton({ text: "Continue" }) }}
+      {{ govukButton({ text: "Save and exit", href: "/", classes: "govuk-button--secondary" }) }}
+    </form>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,131 @@
+{% extends "bovine-cph-establishment-updates/layouts/main.html" %}
+{% from "govuk/components/button/macro.njk" import govukButton %}
+
+{% set pageName="Apply for a county parish holding (CPH) number" %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <span class="govuk-caption-xl">Guidance</span>
+    <h1 class="govuk-heading-xl">Apply for a county parish holding (CPH) number</h1>
+    <p class="govuk-body-l">You must get a CPH number if you keep livestock as a business, hobby or pet in England.</p>
+    <p class="govuk-body">A CPH number, also called a holding number, identifies where livestock are kept. It helps government trace animals to prevent and control disease.</p>
+
+    <div class="govuk-inset-text">Applies to England</div>
+    <p class="govuk-body">There is separate guidance for <a class="govuk-link" href="https://www.daera-ni.gov.uk/topics/animal-health-and-welfare/identification-registration-and-movement">Northern Ireland</a>, <a class="govuk-link" href="https://www.ruralpayments.org/publicsite/futures/topics/customer-services/contact/">Scotland</a> and <a class="govuk-link" href="https://gov.wales/get-county-parish-holding-cph-number">Wales</a>.</p>
+
+    <nav class="govuk-!-margin-bottom-6" aria-label="Contents">
+      <h2 class="govuk-heading-m">Contents</h2>
+      <ol class="govuk-list govuk-list--number">
+        <li><a class="govuk-link" href="#cross-border">If your land crosses a border</a></li>
+        <li><a class="govuk-link" href="#when-to-apply">When to apply</a></li>
+        <li><a class="govuk-link" href="#livestock">What livestock needs a CPH number</a></li>
+        <li><a class="govuk-link" href="#special-cases">Rules for certain uses</a></li>
+        <li><a class="govuk-link" href="#apply-online">How to apply online</a></li>
+        <li><a class="govuk-link" href="#information-needed">What information you need</a></li>
+        <li><a class="govuk-link" href="#renting">Renting land or buildings</a></li>
+        <li><a class="govuk-link" href="#after-applying">After you apply</a></li>
+        <li><a class="govuk-link" href="#amend">Amend your CPH details</a></li>
+      </ol>
+    </nav>
+
+    <section aria-labelledby="cross-border">
+      <h2 class="govuk-heading-l" id="cross-border">If your land crosses a border</h2>
+      <p class="govuk-body">Contact the Rural Payments Agency (RPA) if your land crosses a county or national border.</p>
+      <p class="govuk-body">Telephone: <a class="govuk-link" href="tel:03000200301">03000 200 301</a> (Defra rural services helpline), Monday to Friday, 8:30am to 5pm. <a class="govuk-link" href="https://www.gov.uk/call-charges">Find out about call charges</a>.</p>
+    </section>
+
+    <section aria-labelledby="when-to-apply">
+      <h2 class="govuk-heading-l" id="when-to-apply">When to apply for a CPH number</h2>
+      <p class="govuk-body">You can apply up to 6 weeks before livestock arrive. Apply as early as possible to reduce the risk of delay.</p>
+      <p class="govuk-body">For example, if livestock are due to arrive on 1 June, you can apply from 20 April.</p>
+      <p class="govuk-body">If you already have a CPH number, you may need to <a class="govuk-link" href="https://www.gov.uk/guidance/amend-your-county-parish-holding-cph-details">amend your CPH details</a> instead.</p>
+    </section>
+
+    <section aria-labelledby="livestock">
+      <h2 class="govuk-heading-l" id="livestock">What livestock needs a CPH number</h2>
+      <p class="govuk-body">You need a CPH number for land and buildings used to keep livestock. This includes:</p>
+      <ul class="govuk-list govuk-list--bullet">
+        <li>cattle, including bison and buffalo</li>
+        <li>sheep and goats</li>
+        <li>pigs</li>
+        <li>deer (voluntary unless you move livestock)</li>
+        <li>camelids (voluntary)</li>
+        <li>poultry</li>
+      </ul>
+      <p class="govuk-body">The process is different if you keep fewer than 50 poultry or any number of other captive birds, such as canaries, finches or pigeons. <a class="govuk-link" href="https://www.gov.uk/guidance/register-as-a-keeper-of-less-than-50-poultry-or-other-captive-birds">Read about registering as a keeper of fewer than 50 poultry or other captive birds</a>.</p>
+    </section>
+
+    <section aria-labelledby="special-cases">
+      <h2 class="govuk-heading-l" id="special-cases">Rules for certain uses</h2>
+      <h3 class="govuk-heading-m">Animal by-products</h3>
+      <p class="govuk-body">You do not need a CPH number to use animal by-products or set up an animal by-product site. <a class="govuk-link" href="https://www.gov.uk/guidance/animal-by-product-categories-site-approval-hygiene-and-disposal">Read the guidance on animal by-product sites</a>.</p>
+
+      <h3 class="govuk-heading-m">Slaughterhouses</h3>
+      <p class="govuk-body">If you are setting up a slaughterhouse, register with the Food Standards Agency first. The FSA will tell the RPA, which will issue your CPH number. <a class="govuk-link" href="https://www.gov.uk/guidance/applying-for-approval-of-a-meat-or-food-establishment">Apply for approval of a meat or food establishment</a>.</p>
+
+      <h3 class="govuk-heading-m">Animal gatherings</h3>
+      <p class="govuk-body">You need a CPH number for an animal gathering, such as a show or an inspection of animals brought together from different places. You do not need one to run a bird gathering or to keep livestock in an on-farm isolation unit if you already have a CPH number.</p>
+      <div class="govuk-inset-text">
+        <p class="govuk-body">The application process changes from 9 November 2026. For events taking place 90 days or more after that date, apply for an animal gatherings licence at least 90 days before the event. After approval, APHA will ask the RPA to allocate your CPH number; you do not need to apply to the RPA separately.</p>
+        <p class="govuk-body">For events taking place less than 90 days after 9 November 2026 and before 7 February 2027, use the CPH application form and apply separately for an animal gatherings licence.</p>
+      </div>
+      <p class="govuk-body"><a class="govuk-link" href="https://www.gov.uk/guidance/get-a-licence-to-hold-an-animal-gathering">Get a licence to hold an animal gathering</a>.</p>
+
+      <h3 class="govuk-heading-m">Racing pigeons</h3>
+      <p class="govuk-body">If you move racing pigeons to the EU or Northern Ireland for release and racing back to England, you need a CPH number for each registered pigeon loft and to apply for an export health certificate.</p>
+      <p class="govuk-body"><a class="govuk-link" href="https://www.gov.uk/guidance/register-a-racing-pigeon-loft">Register a racing pigeon loft</a> or <a class="govuk-link" href="https://www.gov.uk/guidance/apply-for-an-export-health-certificate">apply for an export health certificate</a>.</p>
+
+      <h3 class="govuk-heading-m">Horses and other equines</h3>
+      <p class="govuk-body">You must get a CPH number from APHA before exporting or moving horses and other equines from Great Britain to the EU or Northern Ireland.</p>
+      <p class="govuk-body"><a class="govuk-link" href="https://www.gov.uk/government/publications/export-or-move-equines-apply-for-a-county-parish-holding-cph-number">Apply for a CPH number for horses and other equines</a>.</p>
+
+      <h3 class="govuk-heading-m">Cattle, bison and buffalo</h3>
+      <p class="govuk-body">If you keep cattle, bison or buffalo, you must provide the name and address of your veterinary practice for bovine TB testing. If animals have already moved onto the land, provide their ear tag numbers and movement dates. For 20 or more animals, the RPA recommends uploading these details in bulk using its spreadsheet.</p>
+    </section>
+
+    <section aria-labelledby="apply-online">
+      <h2 class="govuk-heading-l" id="apply-online">How to apply online for a CPH number</h2>
+      <p class="govuk-body">You can apply online if you are over 18 and either:</p>
+      <ul class="govuk-list govuk-list--bullet">
+        <li>are not registered with the Rural Payments service</li>
+        <li>are registered with the Rural Payments service but do not have a CPH number</li>
+      </ul>
+      <p class="govuk-body">If you already have a CPH number, use the <a class="govuk-link" href="https://www.gov.uk/guidance/amend-your-county-parish-holding-cph-details">CPH amendment form</a> or apply by phone. You can also use the amendment form to apply for an additional CPH number.</p>
+      {{ govukButton({ text: "Start now", href: "/are-you-18-or-older", isStartButton: true }) }}
+    </section>
+
+    <section aria-labelledby="information-needed">
+      <h2 class="govuk-heading-l" id="information-needed">What information you need to apply for a CPH number</h2>
+      <p class="govuk-body">You will be asked for information about you, your livestock, the land or buildings, and your business if applicable. This includes:</p>
+      <ul class="govuk-list govuk-list--bullet">
+        <li>your name and contact details, including correspondence address, phone number and email address</li>
+        <li>the business you are part of, if applicable</li>
+        <li>the livestock's location, including its easting and northing</li>
+      </ul>
+      <p class="govuk-body">You will also need to answer security questions to help keep your account secure.</p>
+    </section>
+
+    <section aria-labelledby="renting">
+      <h2 class="govuk-heading-l" id="renting">Renting land or buildings</h2>
+      <p class="govuk-body">If you rent the land or buildings, you must get a CPH number from the RPA.</p>
+      <p class="govuk-body">For temporary use of someone else's land or buildings, read the guidance on <a class="govuk-link" href="https://www.gov.uk/guidance/get-a-temporary-land-association-tla-or-temporary-county-parish-holding-tcph-number">temporary land associations and temporary CPH numbers</a>.</p>
+    </section>
+
+    <section aria-labelledby="after-applying">
+      <h2 class="govuk-heading-l" id="after-applying">After you apply for a CPH number</h2>
+      <p class="govuk-body">The RPA shares your registered information with APHA to issue your flock or herd number, and with the British Cattle Movement Service if you keep cattle.</p>
+      <p class="govuk-body">The RPA will email you a validation link, a single business identifier (SBI) and a customer reference number (CRN). You must use the validation link within 12 hours or request another one.</p>
+      <p class="govuk-body">APHA will also email you with your flock or herd number. If you keep cattle, the British Cattle Movement Service will send information about your Cattle Tracing System (CTS) details.</p>
+    </section>
+
+    <section aria-labelledby="amend">
+      <h2 class="govuk-heading-l" id="amend">Amend your CPH details</h2>
+      <p class="govuk-body">You can <a class="govuk-link" href="https://www.gov.uk/guidance/amend-your-county-parish-holding-cph-details">amend your CPH details online</a>.</p>
+    </section>
+
+    <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
+    <p class="govuk-body-s">This prototype is based on <a class="govuk-link" href="https://www.gov.uk/guidance/apply-for-a-county-parish-holding-cph-number">GOV.UK guidance from the Rural Payments Agency</a>, available under the <a class="govuk-link" href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/">Open Government Licence v3.0</a>.</p>
+  </div>
+</div>
+{% endblock %}

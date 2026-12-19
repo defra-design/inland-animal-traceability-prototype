@@ -1,0 +1,21 @@
+{% extends "bovine-cph-establishment-updates/layouts/main.html" %}
+{% set pageName="How many livestock housing facilities or shelters are at this location?" %}
+{% set serviceName="Update establishment details" %}
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <a href="/fields-count" class="govuk-back-link">Back</a>
+    <p class="govuk-body"><strong class="govuk-tag govuk-tag--blue">Prototype note: New EU reset addition</strong></p>
+    <h1 class="govuk-heading-xl">How many livestock housing facilities or shelters are at this location?</h1>
+    <form method="post" action="/housing-count">
+      <div class="govuk-form-group{% if error %} govuk-form-group--error{% endif %}">
+        <label class="govuk-label govuk-visually-hidden" for="housing-count">Number of livestock housing facilities or shelters</label>
+        <div class="govuk-hint">Enter 0 if there are none.</div>
+        {% if error %}<p class="govuk-error-message"><span class="govuk-visually-hidden">Error:</span> {{ error }}</p>{% endif %}
+        <input class="govuk-input govuk-input--width-10" id="housing-count" name="housing-count" type="number" min="0" step="1" value="{{ housingCount }}">
+      </div>
+      <button class="govuk-button" data-module="govuk-button" type="submit">Continue</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

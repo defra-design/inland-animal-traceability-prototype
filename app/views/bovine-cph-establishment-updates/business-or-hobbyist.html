@@ -1,0 +1,46 @@
+{% extends "bovine-cph-establishment-updates/layouts/main.html" %}
+{% from "govuk/components/button/macro.njk" import govukButton %}
+{% set pageName="Business or hobbyist" %}
+{% set serviceName="Update establishment details" %}
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    {% if error %}
+    <div class="govuk-error-summary" aria-labelledby="error-summary-title" role="alert" tabindex="-1">
+      <h2 class="govuk-error-summary__title" id="error-summary-title">There is a problem</h2>
+      <div class="govuk-error-summary__body">
+        <ul class="govuk-list govuk-error-summary__list">
+          <li><a href="#business-type-hobbyist">{{ error }}</a></li>
+        </ul>
+      </div>
+    </div>
+    {% endif %}
+
+    <a href="/arrival-date" class="govuk-back-link">Back</a>
+    <h1 class="govuk-heading-xl">Business or hobbyist</h1>
+    <p class="govuk-body">When you apply for a county parish holding (CPH) number, the Rural Payments Agency (RPA) will give you a single business identifier (SBI) number. You'll get an SBI number even if you're not a business.</p>
+    <p class="govuk-body">If you're a hobbyist keeper, the RPA will use your full name as your business name.</p>
+
+    <form method="post" action="/business-or-hobbyist">
+      <div class="govuk-form-group{% if error %} govuk-form-group--error{% endif %}">
+        <fieldset class="govuk-fieldset"{% if error %} aria-describedby="business-type-error"{% endif %}>
+          <legend class="govuk-fieldset__legend govuk-fieldset__legend--m"><h2 class="govuk-fieldset__heading">Are you a hobbyist keeper or a business?</h2></legend>
+          {% if error %}<p class="govuk-error-message" id="business-type-error"><span class="govuk-visually-hidden">Error:</span> {{ error }}</p>{% endif %}
+          <div class="govuk-radios" data-module="govuk-radios">
+            <div class="govuk-radios__item">
+              <input class="govuk-radios__input" id="business-type-hobbyist" name="business-type" type="radio" value="hobbyist"{% if businessType == 'hobbyist' %} checked{% endif %}>
+              <label class="govuk-label govuk-radios__label" for="business-type-hobbyist">I'm a hobbyist keeper</label>
+            </div>
+            <div class="govuk-radios__item">
+              <input class="govuk-radios__input" id="business-type-business" name="business-type" type="radio" value="business"{% if businessType == 'business' %} checked{% endif %}>
+              <label class="govuk-label govuk-radios__label" for="business-type-business">I'm registering on behalf of a business</label>
+            </div>
+          </div>
+        </fieldset>
+      </div>
+      <button class="govuk-button" data-module="govuk-button" type="submit">Continue</button>
+      {{ govukButton({ text: "Save and exit", href: "/", classes: "govuk-button--secondary" }) }}
+    </form>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,68 @@
+{% extends "bovine-cph-establishment-updates/layouts/main.html" %}
+{% from "govuk/components/button/macro.njk" import govukButton %}
+{% set pageName="Security for your account" %}
+{% set serviceName="Apply for a county parish holding (CPH) number" %}
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    {% if error %}
+    <div class="govuk-error-summary" aria-labelledby="error-summary-title" role="alert" tabindex="-1">
+      <h2 class="govuk-error-summary__title" id="error-summary-title">There is a problem</h2>
+      <div class="govuk-error-summary__body">
+        <ul class="govuk-list govuk-error-summary__list">
+          <li><a href="#memorable-date-day">{{ error }}</a></li>
+        </ul>
+      </div>
+    </div>
+    {% endif %}
+
+    <a href="/cattle-reporting-service" class="govuk-back-link">Back</a>
+    <h1 class="govuk-heading-xl">Security for your account</h1>
+    <p class="govuk-body">These security questions are for the main applicant – they're not for a second contact (if provided).</p>
+    <p class="govuk-body">The Rural Payments Agency (RPA), Animal and Plant Health Agency (APHA) and the British Cattle Movement Service (BCMS) will ask for your answers to these questions if you contact them in the future.</p>
+
+    <form method="post" action="/security-for-account">
+      <div class="govuk-form-group{% if error %} govuk-form-group--error{% endif %}">
+        <fieldset class="govuk-fieldset" role="group" aria-describedby="memorable-date-hint{% if error %} security-answers-error{% endif %}">
+          <legend class="govuk-fieldset__legend govuk-fieldset__legend--m"><h2 class="govuk-fieldset__heading">Memorable date</h2></legend>
+          <div class="govuk-hint" id="memorable-date-hint">For example, the birthday of your mother or child</div>
+          {% if error %}<p class="govuk-error-message" id="security-answers-error"><span class="govuk-visually-hidden">Error:</span> {{ error }}</p>{% endif %}
+          <div class="govuk-date-input" id="memorable-date">
+            <div class="govuk-date-input__item">
+              <div class="govuk-form-group">
+                <label class="govuk-label govuk-date-input__label" for="memorable-date-day">Day</label>
+                <input class="govuk-input govuk-date-input__input govuk-input--width-2" id="memorable-date-day" name="memorable-date-day" type="text" inputmode="numeric" autocomplete="bday-day" value="{{ securityAnswers.day }}">
+              </div>
+            </div>
+            <div class="govuk-date-input__item">
+              <div class="govuk-form-group">
+                <label class="govuk-label govuk-date-input__label" for="memorable-date-month">Month</label>
+                <input class="govuk-input govuk-date-input__input govuk-input--width-2" id="memorable-date-month" name="memorable-date-month" type="text" inputmode="numeric" autocomplete="bday-month" value="{{ securityAnswers.month }}">
+              </div>
+            </div>
+            <div class="govuk-date-input__item">
+              <div class="govuk-form-group">
+                <label class="govuk-label govuk-date-input__label" for="memorable-date-year">Year</label>
+                <input class="govuk-input govuk-date-input__input govuk-input--width-4" id="memorable-date-year" name="memorable-date-year" type="text" inputmode="numeric" autocomplete="bday-year" value="{{ securityAnswers.year }}">
+              </div>
+            </div>
+          </div>
+        </fieldset>
+      </div>
+
+      <div class="govuk-form-group{% if error and not securityAnswers.event %} govuk-form-group--error{% endif %}">
+        <label class="govuk-label govuk-label--m" for="memorable-event">Memorable event</label>
+        <input class="govuk-input{% if error and not securityAnswers.event %} govuk-input--error{% endif %}" id="memorable-event" name="memorable-event" type="text" value="{{ securityAnswers.event }}">
+      </div>
+
+      <div class="govuk-form-group{% if error and not securityAnswers.town %} govuk-form-group--error{% endif %}">
+        <label class="govuk-label govuk-label--m" for="memorable-town">Memorable town or city</label>
+        <input class="govuk-input{% if error and not securityAnswers.town %} govuk-input--error{% endif %}" id="memorable-town" name="memorable-town" type="text" value="{{ securityAnswers.town }}">
+      </div>
+
+      <button class="govuk-button" data-module="govuk-button" type="submit">Continue</button>
+      {{ govukButton({ text: "Save and exit", href: "/", classes: "govuk-button--secondary" }) }}
+    </form>
+  </div>
+</div>
+{% endblock %}
