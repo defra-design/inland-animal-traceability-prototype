@@ -4,6 +4,9 @@
     "serve": "govuk-prototype-kit serve",
     "start": "govuk-prototype-kit start"
   },
+  "engines": {
+    "node": "22.x"
+  },
   "dependencies": {
     "@govuk-prototype-kit/common-templates": "3.0.1",
     "govuk-frontend": "6.6.0",
