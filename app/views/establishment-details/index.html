@@ -37,6 +37,9 @@
     </ul>
 
     {{ govukButton({ text: "Start now", href: "/establishment-details/select-business", isStartButton: true }) }}
+
+    {% set prototypeId = "establishment-details" %}
+    {% include "includes/prototype-changes.html" %}
   </div>
 </div>
 {% endblock %}

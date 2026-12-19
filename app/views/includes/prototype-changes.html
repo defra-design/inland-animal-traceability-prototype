@@ -1,0 +1,15 @@
+{#
+  "What's changed in this prototype" for a prototype's start page.
+  Set `prototypeId` to an id from app/data/prototypes.js before including.
+#}
+{% set changeRows = [] %}
+{% for change in prototypeChanges %}
+  {% if change.prototype == prototypeId and changeRows.length < 3 %}
+    {% set changeRows = (changeRows.push(change), changeRows) %}
+  {% endif %}
+{% endfor %}
+{% if changeRows.length %}
+  {% set hidePrototypeColumn = true %}
+  {% set changeTableHtml %}{% include "includes/change-table.html" %}<p class="govuk-body"><a class="govuk-link" href="/change-log">View all changes</a></p>{% endset %}
+  {{ govukDetails({ summaryText: "What's changed in this prototype", html: changeTableHtml, classes: "govuk-!-margin-top-6" }) }}
+{% endif %}

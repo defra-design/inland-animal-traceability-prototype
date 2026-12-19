@@ -33,6 +33,9 @@
     <p class="govuk-body">Other holding operators in the supply chain may be told that their holding has been included.</p>
 
     {{ govukButton({ text: "Start now", href: "/are-you-responsible", isStartButton: true }) }}
+
+    {% set prototypeId = "porcine-supply-chains-registration" %}
+    {% include "includes/prototype-changes.html" %}
   </div>
 </div>
 {% endblock %}

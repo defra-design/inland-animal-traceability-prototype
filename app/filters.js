@@ -15,3 +15,9 @@ addFilter('findBy', (list, key, value) => (list || []).find(item => item[key] ==
 // Show answers, or a "Not provided" message when empty
 addFilter('orNotProvided', value => (value === undefined || value === null || value === '') ? 'Not provided' : value)
 
+// Format a YYYY-MM-DD date the GOV.UK way, for example 19 December 2026
+addFilter('govukDate', value => {
+  const date = new Date(value + 'T00:00:00Z')
+  if (isNaN(date)) return value
+  return date.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })
+})

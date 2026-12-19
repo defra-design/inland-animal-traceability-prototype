@@ -9,12 +9,14 @@
 // way they were before they were combined.
 //
 // A link or redirect to exactly "/" is left alone, so the GOV.UK header link
-// still goes back to the home page that lists every prototype.
+// still goes back to the home page that lists every prototype. Links to the
+// site-wide pages in SKIP, such as /change-log, are left alone too.
 //
 
 const govukPrototypeKit = require('govuk-prototype-kit')
 
-const SKIP = ['public/', 'manage-prototype', 'plugin-assets/', 'assets/']
+// Site-wide paths that stay as they are
+const SKIP = ['public/', 'manage-prototype', 'plugin-assets/', 'assets/', 'change-log']
 
 function mountPrototype (prefix) {
   const name = prefix.replace(/^\/|\/$/g, '')
