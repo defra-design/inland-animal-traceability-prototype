@@ -1,0 +1,36 @@
+{% extends "layouts/main.html" %}
+
+{% set pageName = "Older versions" %}
+
+{% block beforeContent %}
+  {{ govukBackLink({ text: "Back to all prototypes", href: "/" }) }}
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <span class="govuk-caption-l">{{ serviceName }}</span>
+    <h1 class="govuk-heading-xl">Older versions</h1>
+    <p class="govuk-body">Copies of the prototypes as they were in earlier research rounds. Use them to compare findings with the exact version people tested.</p>
+
+    {% for prototype in prototypes %}
+      <h2 class="govuk-heading-m">{{ prototype.name }}</h2>
+      {% if prototype.olderVersions and prototype.olderVersions.length %}
+        <ul class="govuk-list govuk-list--spaced">
+          {% for version in prototype.olderVersions %}
+            <li>
+              <a class="govuk-link" href="{{ version.url }}">{{ version.name }}</a>
+              {% if version.date %}<span class="govuk-hint govuk-!-display-inline govuk-!-margin-left-2">{{ version.date | govukDate }}</span>{% endif %}
+              {% if version.note %}<br><span class="govuk-body-s">{{ version.note }}</span>{% endif %}
+            </li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p class="govuk-body">No older versions.</p>
+      {% endif %}
+    {% endfor %}
+
+    <p class="govuk-body govuk-!-margin-top-6">To add an older version, list it under the prototype in <code>app/data/prototypes.js</code>.</p>
+  </div>
+</div>
+{% endblock %}

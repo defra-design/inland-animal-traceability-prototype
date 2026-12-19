@@ -15,6 +15,12 @@ module.exports = [
   {
     date: '2026-12-19',
     prototype: 'site',
+    change: 'Set every prototype to "Ready for research" and added an Older versions page.',
+    reason: 'The prototypes are ready to test, and older versions will be kept for each research round.'
+  },
+  {
+    date: '2026-12-19',
+    prototype: 'site',
     change: 'Added this change log, a status for each prototype and a link to the design history.',
     reason: 'To track what changed between research rounds and why.'
   },
