@@ -19,3 +19,9 @@
     justify-content: flex-end;
   }
 }
+
+// Home page: option label after a prototype's name, for example (Bovine Option 2)
+.app-prototype-label {
+  color: govuk-colour("red");
+  margin-left: govuk-spacing(1);
+}
