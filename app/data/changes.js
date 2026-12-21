@@ -13,6 +13,12 @@
 
 module.exports = [
   {
+    date: '2026-12-21',
+    prototype: 'site',
+    change: 'Added option labels and new descriptions on the home page, and set the livestock trader prototype to "Not to be tested".',
+    reason: 'To show which policy option each prototype represents and which ones are in this research round.'
+  },
+  {
     date: '2026-12-19',
     prototype: 'site',
     change: 'Set every prototype to "Ready for research" and added an Older versions page.',
